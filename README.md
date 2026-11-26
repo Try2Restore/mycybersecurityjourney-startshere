@@ -1,13 +1,13 @@
 # 🛡️ My Cybersecurity Learning Journey
 
-Welcome to my repository! This is a dedicated space where I document my hands-on practice, technical notes, and solutions as I study cybersecurity fundamentals and prepare for my **CompTIA Security+** certification.
+Welcome to my repository! This is a dedicated space where I document my hands-on practice, technical notes, and solutions as I study cybersecurity fundamentals.
 
 ---
 
 ### 🚀 What I Am Working On Right Now
-* 🎯 Solving beginner challenges on the **CyLab Security Academy (PicoCTF)** platform.
+* 🎯 Solving challenges on the **CyLab Security Academy (PicoCTF)** platform.
 * 🐧 Learning essential **Linux Command Line** navigation (`ls`, `cd`, `cat`, etc.).
-* 🤖 Exploring AI-assisted software inspection workflows using **REA Tools** inside the Cursor code editor.
+* 🤖 Exploring AI-assisted software inspection workflows and tools.
 
 ---
 
@@ -18,10 +18,9 @@ Welcome to my repository! This is a dedicated space where I document my hands-on
 ---
 
 ### 📈 Current Goals
-1. Maintain a consistent daily practice routine to build deep troubleshooting intuition.
-2. Complete the *General Skills* and *Reverse Engineering* paths on CyLab.
-3. Sit and pass the official CompTIA Security+ examination before October 2027.
+1. Maintain a consistent practice routine to build deep troubleshooting intuition.
+2. Master the tools and use it legally.
 
 ---
-*💡 "The best way to predict the future is to create it." — Documenting progress one green square at a time.*
+*💡 "The best way to predict the future is to create it."
 
