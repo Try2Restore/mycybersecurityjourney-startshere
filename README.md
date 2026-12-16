@@ -5,9 +5,9 @@ Welcome to my repository! This is a dedicated space where I document my hands-on
 ---
 
 ### 🚀 What I Am Working On Right Now
-* 🎯 Solving challenges on the **CyLab Security Academy (PicoCTF)** platform.
-* 🐧 Learning essential **Linux Command Line** navigation (`ls`, `cd`, `cat`, etc.).
-* 🤖 Exploring AI-assisted software inspection workflows and tools.
+* 🎯 Learning each day on the **MyFirstHack** platform.
+* 🐧 Completing **tasks on the platform** daily.
+* 🤖 Exploring all areas directed to do.
 
 ---
 
@@ -17,8 +17,8 @@ Welcome to my repository! This is a dedicated space where I document my hands-on
 
 ---
 
-### 📈 Current Goals
-1. Maintain a consistent practice routine to build deep troubleshooting intuition.
+### 📈 Goals
+1. Maintain a consistent practice routine.
 2. Master the tools and use it legally.
 
 ---
