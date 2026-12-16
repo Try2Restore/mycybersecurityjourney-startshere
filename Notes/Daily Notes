@@ -1,1 +1,6 @@
 My cheat sheet for terminologies,tools and codes goes here.
+
+Cybersecurity has 2 fundamental types:
+♤ The Security Operations Center (SOC) guy who overseas the entire systems as a security man using dashboards called Security information and event management (SIEM). Here detects vulnerabilities, investigates them and create reports. 
+
+♧ Then there is the Governance, Risk and Compliance (GRC) guy who just wants everything to work smoothly by ensuring there are no loose ends in policy,human and machine interactions.
