@@ -13,7 +13,7 @@ Welcome to my repository! This is a dedicated space where I document my hands-on
 
 ### 📂 Repository Structure
 * `/MyFirstHack/` — Daily Step-by-step write-ups of what I have learnt.
-* `/Notes/` — Cheat sheets for Linux commands and Security+ terminology.
+* `/Notes/` — Cheat sheets for code,tool and terminology.
 
 ---
 
