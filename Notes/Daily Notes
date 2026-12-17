@@ -4,3 +4,103 @@ Cybersecurity has 2 fundamental types:
 ♤ The Security Operations Center (SOC) guy who overseas the entire systems as a security man using dashboards called Security information and event management (SIEM). Here detects vulnerabilities, investigates them and create reports. 
 
 ♧ Then there is the Governance, Risk and Compliance (GRC) guy who just wants everything to work smoothly by ensuring there are no loose ends in policy,human and machine interactions.
+
+Example Of How To Do An Audit:
+Every good audit must have these hot sauces: Scope, Intelligence, Exposure, Severity & Remediation (SIESR).
+
+Using myself as an example,i work through to secure my email from potential compromise.
+
+• Primary email — the one your life runs on (the address tied to your bank, Apple ID / Google account, most important logins)Your five most important accounts — the ones where a breach would actually hurt. Typically: primary email, banking, Apple ID or Google, a major social account, your most-used shopping account.Primary device — phone, laptop, or bothHome network — the Wi-Fi name you're usually on.
+• Number of breaches your email appears in on HaveIBeenPwnedThe worst single breach (by what was exposed, not by name recognition)Whatever Epieos reveals about your email — linked photos, accounts, services.
+• Any unrecognised active sessions (device + location)2FA status on each of your five key accounts (ON / OFF / SMS-only)Count of accounts an attacker could take over via email "Forgot password".
+• A weak authentication on primary email or banking; passwords reused across high-value accountsHigh — weak authentication on other key accounts; suspicious active sessions you didn't recogniseMedium — forgotten accounts with personal data; email exposure via OSINT toolsLow — services you barely use where exposure is minimal. 
+• The one action you took today, in one sentence.
+
+HERE IS AN AUDIT TEMPLATE:
+============================================================
+PERSONAL SECURITY AUDIT REPORT
+
+Auditor: [Your Name]
+Audit Date: [Today's Date]
+Engagement: Personal Digital Security Assessment
+Methodology: Scope > Intelligence > Exposure > Severity > Remediation
+
+───
+
+1. SCOPE
+
+───
+
+Systems and accounts assessed:
+• Primary email: [e.g. jane.doe@gmail.com]
+• Key accounts: [e.g. Google, Apple ID, Instagram, Monzo, LinkedIn]
+• Primary device: [e.g. iPhone 14, MacBook Air 2022]
+• Network: [e.g. home Wi-Fi (VM-8842A)]
+
+───
+
+2. EXECUTIVE SUMMARY
+
+───
+
+[Two to three sentences summarising overall security posture.
+Example: "Assessment identified 2 critical and 4 moderate
+findings across personal accounts. Primary risk is password
+reuse across high-value accounts paired with limited MFA
+coverage. One remediation action completed during audit;
+four items tracked for follow-up."]
+
+───
+
+3. FINDINGS
+
+───
+
+CRITICAL
+[ ] [e.g. Primary email (Gmail) has no 2FA enabled]
+[ ] [e.g. Password 'Summer2019!' reused across 4 accounts
+including online banking]
+
+HIGH
+[ ] [e.g. Dropbox 2012 breach exposed email + password hash;
+password pattern still in use elsewhere]
+[ ] [e.g. Unrecognised Chrome session active on Google
+account from an IP last used 11 months ago]
+
+MEDIUM
+[ ] [e.g. 14 third-party apps have access to Google account;
+9 not used in over 12 months]
+[ ] [e.g. Primary email publicly tied to inactive Skype
+account via OSINT tools]
+
+LOW
+[ ] [e.g. Forgotten LinkedIn account from 2015 still active
+under previous email]
+
+───
+
+4. ACTIONS TAKEN DURING AUDIT
+
+───
+
+[x] [e.g. Enabled authenticator-app 2FA on primary email]
+[x] [e.g. Logged out of 2 unrecognised sessions on Google]
+[x] [e.g. Revoked access for 9 unused third-party apps]
+
+───
+
+5. REMEDIATION PLAN
+
+───
+
+This week:
+[ ] [e.g. Enable 2FA on remaining 4 key accounts]
+[ ] [e.g. Change reused password on banking login]
+
+This month:
+[ ] [e.g. Set up Bitwarden and migrate all saved passwords]
+[ ] [e.g. Delete forgotten LinkedIn account from 2015]
+
+============================================================
+END OF REPORT
+
