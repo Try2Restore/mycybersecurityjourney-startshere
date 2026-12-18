@@ -118,3 +118,32 @@ I also learnt that the 4 core components of a system- Processor, RAM (Memory Dum
 
 4....................
 
+Some vulnerabilities in the 7 steps of loading a webpage over the internet: 
+
+Step 1 (url) - Typing a wrong url or clicking on an unidentified weblink.
+
+Step 2 (DNS) — Attacker poisons DNS, sends you to a fake site. Phishing foundation.
+
+Step 3 (TCP) — Attacker intercepts the connection. "Man in the middle" attacks live here.
+
+Step 4 (TLS) — Attacker tricks your browser into using a weaker encryption (or none). "TLS downgrade attacks."
+
+Step 5 (HTTP) — Attacker injects malicious requests or reads the ones you're sending. Web app attacks (SQL injection, XSS) target this layer.
+
+Step 6 (server) — Attacker has compromised the server itself. Everything you send goes to a bad place, regardless of how clean the route was.
+
+Step 7 (browser) — Attacker exploits a bug in your browser to run code on your machine just because you visited a page.
+
+In Mac / Linux: Open Terminal and run: `traceroute google.com`
+In Windows: Open Command Prompt or PowerShell and run: `tracert google.com`
+
+The 'tracepath' helps to identify the steps it takes to get a webpage loaded. It will take about 10-30 seconds to complete. You will see one line per hop, numbered 1 to however-many. Each line shows the IP address of a router your traffic passed through.
+
+Some hops will look like three asterisks — that is a router that refused to respond. Totally normal, keep going.
+
+Look at the hops. The first one or two are usually your own router and ISP gear. The middle ones are backbone routers criss-crossing your country (or the world). The last few are Google's infrastructure.
+
+5.....................
+
+
+
