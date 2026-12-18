@@ -108,3 +108,13 @@ This month:
 ============================================================
 END OF REPORT
 
+3...................
+
+Learnt that processes (from Task Manager/Resource Monitor in Windows to catch for example Homoglyph attacks i.e svch0st.exe vs svchost.exe) and connections (from netstat -an through PowerShell in Windows to catch for example Established connections that are suspicious and not our local Machine IP or Local Host (i.e 192.168.x.x` or `127.0.0.1), identify it with WHOIS Domain Lookup) running in a system can be a point of vulnerability.
+
+We need to move from understanding how and what a wrong process or connection does (called Signature Detection) to understanding what it is normal in a system (called Behaviour Detection) i.e the existing root-folder-file path. A SOC analyst uses Endpoint Detection and Response (EDR) to monitor for malicious connections. 
+
+I also learnt that the 4 core components of a system- Processor, RAM (Memory Dump of a RAM can be used to identify an attack first), Storage and Network can also be points of attack if a hacker understands what each one is doing in a system. 
+
+4....................
+
