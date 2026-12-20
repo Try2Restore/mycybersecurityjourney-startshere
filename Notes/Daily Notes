@@ -145,5 +145,24 @@ Look at the hops. The first one or two are usually your own router and ISP gear.
 
 5.....................
 
+Solutions to IPv4:
+NAT — the trick your home router does. Instead of every device getting its own public IP, entire networks share one. Your house has maybe ten internet-connected devices, and your ISP only has to allocate one public IP for all of them. This bought the internet about fifteen extra years.
+
+IPv6 — the actual long-term solution. Instead of four numbers, IPv6 addresses use eight groups of hexadecimal characters. They look like this: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. Ugly. But there are 340 undecillion of them. That's enough for every atom on the surface of the earth to have its own trillion IP addresses.
+
+What an Attacker can do with an IP Address:
+Port scanning. Probe every one of the 65,535 ports on your IP to see what services are running. Found a web server? An SSH port open? A forgotten admin panel? That's an attack surface.
+
+Reputation lookup. Is this IP on any leaked breach databases? Has it shown up in spam blacklists? Is it a known VPN exit node? Is it a Tor relay? Each answer changes how the attacker treats it.
+
+Cross-site correlation. Same IP signed up for three different accounts on three different services? Probably one person running a fraud ring — or one legitimate person, but now the pattern is known.
+
+Geo-targeted social engineering. "Hi, I'm calling from your local council in Milton Keynes about a parking issue..." The attacker didn't guess your town. Your IP told them.
+
+DDoS targeting. Point a botnet's worth of traffic at your IP until your connection drops. Entire criminal services exist that will do this for $20.
+
+Geo-fencing bypass and fraud. Knowing an IP's real country vs the VPN country it's pretending to be lets fraud systems — and attackers — distinguish real users from automated bots.
+
+6.....................
 
 
