@@ -1,0 +1,22 @@
+Day 6 of 90 with @MyFirstHack. I just looked up my own IP address to see what every website already knows about me.
+
+This is how it is done:
+Open a new browser tab and go to `whatismyipaddress.com`. 
+
+Your public IP address will be at the top of the page — four numbers separated by dots.
+
+Note what the site already shows you next to it: rough location, ISP, connection type. That's the first piece.
+
+Now open a second tab and go to `ipinfo.io`. It will detect your IP automatically and show you a more detailed breakdown: city, region, approximate coordinates, timezone, organisation name.
+
+Compare the two. Some details match exactly. Some will be slightly different (different databases use different sources). The ISP and country will be identical.
+
+It told a stranger where i was. It named my ISP. It pinned me to coordinates I could paste into Google Maps.
+
+I didn't share any of that. I just opened a browser.
+
+Today's lesson: every device on the internet has a public IP address — and that address leaks your rough location, your ISP, and what kind of connection you're on, instantly, to every website you visit. No clicks. No permissions. Just the act of connecting.
+
+84 days left. I'm starting to see the internet the way defenders see it.
+
+#myfirsthack
