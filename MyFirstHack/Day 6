@@ -15,6 +15,16 @@ It told a stranger where i was. It named my ISP. It pinned me to coordinates I c
 
 I didn't share any of that. I just opened a browser.
 
+Now find your private IP, the one only your home network sees. You have both. They look similar but they live in completely different worlds.
+
+Mac: Open Terminal (Cmd+Space, type "Terminal"). Run: `ifconfig`. Scroll up until you see a block starting with `en0` (WiFi) or `en1`. Look for the line that says `inet` followed by an address — probably starting with `192.168`.
+
+Linux: Open a terminal and run: `ip addr`. Look for `inet` followed by a `192.168.x.x` or `10.x.x.x` address under your active interface.
+
+Windows: Open Command Prompt (Windows key, type "cmd"). Run: `ipconfig`. Look for "IPv4 Address" under your active adapter — probably starts with `192.168`.
+
+That address is your private IP. It was assigned by your router when your laptop joined the WiFi. It's only meaningful inside your house.
+
 Today's lesson: every device on the internet has a public IP address — and that address leaks your rough location, your ISP, and what kind of connection you're on, instantly, to every website you visit. No clicks. No permissions. Just the act of connecting.
 
 84 days left. I'm starting to see the internet the way defenders see it.
