@@ -1,0 +1,19 @@
+Learnt that there are 8 steps that shows how a DNS works to resolve a URL and that it doesn't have to do all the work because of an idea called Cache. 
+
+Every layer caches aggressively. Your browser. Your OS. Your router. Your ISP's resolver holds tens of millions of cached answers for every query it's seen in the last few hours. Then the Root Servers,Top-level Domains,and eventually the authoritative servers which only ever hear from resolvers whose caches expired called Time To Live (TTL)- Five minutes for sites that change fast. Twenty-four hours for stable ones. Until the TTL expires, every layer treats the cached answer as good.
+
+TTLs turn out to be a double-edged setting. Short TTL = faster propagation when legitimate records change, but more load on authoritative servers. Long TTL = cheaper, faster for users, but poisoned entries last longer. Every DNS operator tunes this tradeoff differently, and attackers know exactly how the tradeoff shifts depending on the target.
+
+DNS is one of the most attacked systems on the internet, partly because it's everywhere, partly because it's usually not encrypted, and partly because most networks trust DNS traffic implicitly. Here are the four attack types:
+
+DNS spoofing / cache poisoning. Attacker tricks a recursive resolver into caching a wrong answer, so every user who queries that resolver gets sent to the attacker's server instead of the real one. The defining event is the 2008 Kaminsky attack — security researcher Dan Kaminsky discovered a flaw that made cache poisoning trivial across almost every DNS server on the planet. The fix (transaction ID randomisation and eventually DNSSEC) was rolled out in emergency patches worldwide. It's the reason DNS security is a dedicated field today.
+
+DNS hijacking. Attacker doesn't poison the cache — they compromise the DNS settings themselves. Router malware rewrites your router's DNS server from `8.8.8.8` (Google) to an attacker-controlled IP. From that moment on, every domain you try to visit goes through the attacker's resolver. They can send you anywhere. This attack pattern is still extremely common on home routers with default passwords.
+
+DNS tunneling. Attackers abuse DNS to smuggle data in and out of networks. Because DNS queries are allowed through almost every firewall (blocking them would break the internet), malware can encode stolen data inside DNS queries and exfiltrate it without tripping alarms. The DNSMessenger malware family used this technique to run entire remote-control sessions over DNS. Defenders now monitor DNS traffic volume and query patterns specifically to catch this.
+
+Typosquatting. Not a DNS attack in the strict sense — it's an attack that lives on DNS behaviour. Register a domain that's a typo of a real one (`gooogle.com` with three `o`s, `paypa1.com` with a 1 instead of an l), build a convincing fake, wait for people to mistype. DNS does exactly what it's supposed to do: it resolves the typo domain to the attacker's server, because that's a real domain they legitimately own.
+
+Every SOC defender watches DNS logs. Unusual query patterns — a workstation suddenly sending thousands of DNS requests per minute, or a domain nobody should recognise appearing in traffic — is one of the loudest and earliest signals that a network is compromised.
+
+To keep DNS safe DNSSEC — the cryptographic extension that lets resolvers verify DNS answers was created.
