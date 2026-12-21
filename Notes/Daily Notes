@@ -165,4 +165,48 @@ Geo-fencing bypass and fraud. Knowing an IP's real country vs the VPN country it
 
 6.....................
 
+After learning what DNS actually do. We do a hands-on:
 
+First, a basic lookup. Run: `nslookup google.com`
+
+You'll see a block of output. The part you care about is the "Address" line (or lines) — that's the IP your system would open a connection to if you visited `google.com` right now. It will probably be different from the `142.250.191.46` we've used as an example all week, because Google serves different IPs from different regions.
+
+Now try: `nslookup reddit.com` and `nslookup cnn.com`
+
+Notice that `cnn.com` returns multiple IPs. Large sites use many servers behind the scenes — DNS returns a pool, and your system picks one.
+
+Now explicitly ask Google's public DNS resolver instead of your ISP's:
+
+`nslookup google.com 8.8.8.8`
+
+Then Cloudflare's:
+
+`nslookup google.com 1.1.1.1`
+
+You're saying: ignore my ISP's resolver, ask this specific server instead. The answers will usually be the same — but now you've seen that you can choose which resolver to trust. This is the foundation of tools like encrypted DNS and VPNs.
+
+Caching is the whole game. Now let's watch it happen, in milliseconds.
+
+Think of a news or sports site you haven't loaded recently — something your browser is unlikely to have cached. Examples that tend to work: a regional newspaper you don't read, a sports team you don't follow, a Wikipedia article on a random topic.
+
+Open Chrome. Press F12 to open dev tools. Click the Network tab.
+
+Tick the "Disable cache" checkbox at the top of the Network panel.
+
+In the URL bar, type the site's URL and hit enter.
+
+In the Network tab, find the very first request — it'll be the HTML document for the page. Click on it.
+
+Look at the Timing tab inside the request details. You'll see a line called "DNS Lookup". Note the time — typically 20 to 80 milliseconds.
+
+Now the second half of the task.
+
+Untick "Disable cache".
+
+Reload the page (Cmd+R or Ctrl+R).
+
+Click the first request again, look at the Timing tab.
+
+The DNS Lookup line will now show 0ms — or be missing entirely.
+
+That's caching. On the first visit your browser had to actually ask. On the second visit, the answer was already in cache, and the DNS step took essentially no time. Multiply that by every page load on the internet and you start to see why removing caching would break everything.
