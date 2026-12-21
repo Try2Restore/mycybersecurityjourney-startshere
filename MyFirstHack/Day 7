@@ -1,3 +1,4 @@
+Day 7 of 90 with @MyFirstHack.
 Learnt that there are 8 steps that shows how a DNS works to resolve a URL and that it doesn't have to do all the work because of an idea called Cache. 
 
 Every layer caches aggressively. Your browser. Your OS. Your router. Your ISP's resolver holds tens of millions of cached answers for every query it's seen in the last few hours. Then the Root Servers,Top-level Domains,and eventually the authoritative servers which only ever hear from resolvers whose caches expired called Time To Live (TTL)- Five minutes for sites that change fast. Twenty-four hours for stable ones. Until the TTL expires, every layer treats the cached answer as good.
