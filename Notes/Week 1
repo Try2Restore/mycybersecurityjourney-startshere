@@ -1,0 +1,212 @@
+My cheat sheet for terminologies,tools and codes goes here for Week 1.
+
+1....................
+
+Cybersecurity has 2 fundamental types:
+♤ The Security Operations Center (SOC) guy who overseas the entire systems as a security man using dashboards called Security information and event management (SIEM). Here detects vulnerabilities, investigates them and create reports. 
+
+♧ Then there is the Governance, Risk and Compliance (GRC) guy who just wants everything to work smoothly by ensuring there are no loose ends in policy,human and machine interactions.
+
+2......................
+
+Example Of How To Do An Audit:
+Every good audit must have these hot sauces: Scope, Intelligence, Exposure, Severity & Remediation (SIESR).
+
+Using myself as an example,i work through to secure my email from potential compromise.
+
+• Primary email — the one your life runs on (the address tied to your bank, Apple ID / Google account, most important logins)Your five most important accounts — the ones where a breach would actually hurt. Typically: primary email, banking, Apple ID or Google, a major social account, your most-used shopping account.Primary device — phone, laptop, or bothHome network — the Wi-Fi name you're usually on.
+• Number of breaches your email appears in on HaveIBeenPwnedThe worst single breach (by what was exposed, not by name recognition)Whatever Epieos reveals about your email — linked photos, accounts, services.
+• Any unrecognised active sessions (device + location)2FA status on each of your five key accounts (ON / OFF / SMS-only)Count of accounts an attacker could take over via email "Forgot password".
+• A weak authentication on primary email or banking; passwords reused across high-value accountsHigh — weak authentication on other key accounts; suspicious active sessions you didn't recogniseMedium — forgotten accounts with personal data; email exposure via OSINT toolsLow — services you barely use where exposure is minimal. 
+• The one action you took today, in one sentence.
+
+HERE IS AN AUDIT TEMPLATE:
+============================================================
+PERSONAL SECURITY AUDIT REPORT
+
+Auditor: [Your Name]
+Audit Date: [Today's Date]
+Engagement: Personal Digital Security Assessment
+Methodology: Scope > Intelligence > Exposure > Severity > Remediation
+
+───
+
+1. SCOPE
+
+───
+
+Systems and accounts assessed:
+• Primary email: [e.g. jane.doe@gmail.com]
+• Key accounts: [e.g. Google, Apple ID, Instagram, Monzo, LinkedIn]
+• Primary device: [e.g. iPhone 14, MacBook Air 2022]
+• Network: [e.g. home Wi-Fi (VM-8842A)]
+
+───
+
+2. EXECUTIVE SUMMARY
+
+───
+
+[Two to three sentences summarising overall security posture.
+Example: "Assessment identified 2 critical and 4 moderate
+findings across personal accounts. Primary risk is password
+reuse across high-value accounts paired with limited MFA
+coverage. One remediation action completed during audit;
+four items tracked for follow-up."]
+
+───
+
+3. FINDINGS
+
+───
+
+CRITICAL
+[ ] [e.g. Primary email (Gmail) has no 2FA enabled]
+[ ] [e.g. Password 'Summer2019!' reused across 4 accounts
+including online banking]
+
+HIGH
+[ ] [e.g. Dropbox 2012 breach exposed email + password hash;
+password pattern still in use elsewhere]
+[ ] [e.g. Unrecognised Chrome session active on Google
+account from an IP last used 11 months ago]
+
+MEDIUM
+[ ] [e.g. 14 third-party apps have access to Google account;
+9 not used in over 12 months]
+[ ] [e.g. Primary email publicly tied to inactive Skype
+account via OSINT tools]
+
+LOW
+[ ] [e.g. Forgotten LinkedIn account from 2015 still active
+under previous email]
+
+───
+
+4. ACTIONS TAKEN DURING AUDIT
+
+───
+
+[x] [e.g. Enabled authenticator-app 2FA on primary email]
+[x] [e.g. Logged out of 2 unrecognised sessions on Google]
+[x] [e.g. Revoked access for 9 unused third-party apps]
+
+───
+
+5. REMEDIATION PLAN
+
+───
+
+This week:
+[ ] [e.g. Enable 2FA on remaining 4 key accounts]
+[ ] [e.g. Change reused password on banking login]
+
+This month:
+[ ] [e.g. Set up Bitwarden and migrate all saved passwords]
+[ ] [e.g. Delete forgotten LinkedIn account from 2015]
+
+============================================================
+END OF REPORT
+
+3...................
+
+Learnt that processes (from Task Manager/Resource Monitor in Windows to catch for example Homoglyph attacks i.e svch0st.exe vs svchost.exe) and connections (from netstat -an through PowerShell in Windows to catch for example Established connections that are suspicious and not our local Machine IP or Local Host (i.e 192.168.x.x` or `127.0.0.1), identify it with WHOIS Domain Lookup) running in a system can be a point of vulnerability.
+
+We need to move from understanding how and what a wrong process or connection does (called Signature Detection) to understanding what it is normal in a system (called Behaviour Detection) i.e the existing root-folder-file path. A SOC analyst uses Endpoint Detection and Response (EDR) to monitor for malicious connections. 
+
+I also learnt that the 4 core components of a system- Processor, RAM (Memory Dump of a RAM can be used to identify an attack first), Storage and Network can also be points of attack if a hacker understands what each one is doing in a system. 
+
+4....................
+
+Some vulnerabilities in the 7 steps of loading a webpage over the internet: 
+
+Step 1 (url) - Typing a wrong url or clicking on an unidentified weblink.
+
+Step 2 (DNS) — Attacker poisons DNS, sends you to a fake site. Phishing foundation.
+
+Step 3 (TCP) — Attacker intercepts the connection. "Man in the middle" attacks live here.
+
+Step 4 (TLS) — Attacker tricks your browser into using a weaker encryption (or none). "TLS downgrade attacks."
+
+Step 5 (HTTP) — Attacker injects malicious requests or reads the ones you're sending. Web app attacks (SQL injection, XSS) target this layer.
+
+Step 6 (server) — Attacker has compromised the server itself. Everything you send goes to a bad place, regardless of how clean the route was.
+
+Step 7 (browser) — Attacker exploits a bug in your browser to run code on your machine just because you visited a page.
+
+In Mac / Linux: Open Terminal and run: `traceroute google.com`
+In Windows: Open Command Prompt or PowerShell and run: `tracert google.com`
+
+The 'tracepath' helps to identify the steps it takes to get a webpage loaded. It will take about 10-30 seconds to complete. You will see one line per hop, numbered 1 to however-many. Each line shows the IP address of a router your traffic passed through.
+
+Some hops will look like three asterisks — that is a router that refused to respond. Totally normal, keep going.
+
+Look at the hops. The first one or two are usually your own router and ISP gear. The middle ones are backbone routers criss-crossing your country (or the world). The last few are Google's infrastructure.
+
+5.....................
+
+Solutions to IPv4:
+NAT — the trick your home router does. Instead of every device getting its own public IP, entire networks share one. Your house has maybe ten internet-connected devices, and your ISP only has to allocate one public IP for all of them. This bought the internet about fifteen extra years.
+
+IPv6 — the actual long-term solution. Instead of four numbers, IPv6 addresses use eight groups of hexadecimal characters. They look like this: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. Ugly. But there are 340 undecillion of them. That's enough for every atom on the surface of the earth to have its own trillion IP addresses.
+
+What an Attacker can do with an IP Address:
+Port scanning. Probe every one of the 65,535 ports on your IP to see what services are running. Found a web server? An SSH port open? A forgotten admin panel? That's an attack surface.
+
+Reputation lookup. Is this IP on any leaked breach databases? Has it shown up in spam blacklists? Is it a known VPN exit node? Is it a Tor relay? Each answer changes how the attacker treats it.
+
+Cross-site correlation. Same IP signed up for three different accounts on three different services? Probably one person running a fraud ring — or one legitimate person, but now the pattern is known.
+
+Geo-targeted social engineering. "Hi, I'm calling from your local council in Milton Keynes about a parking issue..." The attacker didn't guess your town. Your IP told them.
+
+DDoS targeting. Point a botnet's worth of traffic at your IP until your connection drops. Entire criminal services exist that will do this for $20.
+
+Geo-fencing bypass and fraud. Knowing an IP's real country vs the VPN country it's pretending to be lets fraud systems — and attackers — distinguish real users from automated bots.
+
+6.....................
+
+After learning what DNS actually do. We do a hands-on:
+
+First, a basic lookup. Run: `nslookup google.com`
+
+You'll see a block of output. The part you care about is the "Address" line (or lines) — that's the IP your system would open a connection to if you visited `google.com` right now. It will probably be different from the `142.250.191.46` we've used as an example all week, because Google serves different IPs from different regions.
+
+Now try: `nslookup reddit.com` and `nslookup cnn.com`
+
+Notice that `cnn.com` returns multiple IPs. Large sites use many servers behind the scenes — DNS returns a pool, and your system picks one.
+
+Now explicitly ask Google's public DNS resolver instead of your ISP's:
+
+`nslookup google.com 8.8.8.8`
+
+Then Cloudflare's:
+
+`nslookup google.com 1.1.1.1`
+
+You're saying: ignore my ISP's resolver, ask this specific server instead. The answers will usually be the same — but now you've seen that you can choose which resolver to trust. This is the foundation of tools like encrypted DNS and VPNs.
+
+Caching is the whole game. Now let's watch it happen, in milliseconds.
+
+Think of a news or sports site you haven't loaded recently — something your browser is unlikely to have cached. Examples that tend to work: a regional newspaper you don't read, a sports team you don't follow, a Wikipedia article on a random topic.
+
+Open Chrome. Press F12 to open dev tools. Click the Network tab.
+
+Tick the "Disable cache" checkbox at the top of the Network panel.
+
+In the URL bar, type the site's URL and hit enter.
+
+In the Network tab, find the very first request — it'll be the HTML document for the page. Click on it.
+
+Look at the Timing tab inside the request details. You'll see a line called "DNS Lookup". Note the time — typically 20 to 80 milliseconds.
+
+Now the second half of the task.
+
+Untick "Disable cache".
+
+Reload the page (Cmd+R or Ctrl+R).
+
+Click the first request again, look at the Timing tab.
+
+The DNS Lookup line will now show 0ms — or be missing entirely.
+
+That's caching. On the first visit your browser had to actually ask. On the second visit, the answer was already in cache, and the DNS step took essentially no time. Multiply that by every page load on the internet and you start to see why removing caching would break everything.
