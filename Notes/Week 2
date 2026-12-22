@@ -25,3 +25,5 @@ A password manager to make habit #1 possible. You cannot memorise 200 unique str
 Two-factor authentication on anything that matters. 2FA means that even if your password is stolen — by a breach, by phishing, by a keylogger, by any method — the attacker still can't log in without your second factor (phone, app, or hardware key). Email, bank, password manager itself, primary social accounts, work accounts. All of these need 2FA. You already audited this on Day 3. If any of those five accounts was missing 2FA, today is the day you go back and fix it.
 
 Bonus habit: every six months, visit HaveIBeenPwned again and see which new breaches include your email. You'll find new ones every time. That's not a failure on your part — it's a sign that the sites you use keep getting breached and there's nothing you can do about it except make sure each breach can't spread to your other accounts.
+
+2.....................
