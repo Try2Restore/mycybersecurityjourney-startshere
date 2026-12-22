@@ -1,0 +1,27 @@
+ Week 2 begins — and it starts with passwords.
+
+Length beats complexity as said by NIST guidance.
+
+Why?
+
+Here are the four attacks that actually get used, ranked roughly by how common they are today.
+
+1. Credential stuffing. An attacker downloads a database of username and password pairs from a past breach — LinkedIn 2012, Adobe 2013, Yahoo 2014, Collection #1 in 2019, LastPass 2022. They then try every one of those pairs against other sites. Log into Amazon with the LinkedIn password. Log into your bank with the Adobe password. It works because people reuse passwords, and it is the single most common attack on the internet today. Somewhere between 70% and 80% of account takeovers come from credential stuffing.
+
+2. Phishing. Attacker sends you a convincing email from "your bank" with a link to a login page that looks real but belongs to them. You type your password. They have it. This attack completely ignores your password's strength — a 40-character password and a 4-character password are equally dead the moment you type either into the wrong page. Tomorrow's entire lesson is about this.
+
+3. Dictionary attacks. Real brute force, but targeted. The attacker uses a list of the most common passwords and predictable variations — `password123`, `letmein`, `CompanyName2024`, `Summer!`, `qwerty`. Modern hardware can test billions of these guesses per second against a stolen password database. Works devastatingly well against anything predictable, does nothing against genuinely unique passwords.
+
+4. Password spraying. The inverse of a dictionary attack. Instead of trying many passwords against one account, the attacker tries one common password (`Welcome123`) against thousands of accounts. Because it's only one password per account, it evades the rate limits that would catch a normal brute-force attempt. This is the dominant attack pattern against corporate logins today.
+
+Okay,so how do one get protected?
+
+These are the three habits that decide whether your accounts survive a real attack.
+
+A different password for every single account. This one habit alone defeats credential stuffing, which is the attack you'll almost certainly face. If your LinkedIn password is different from your Gmail password is different from your bank password, then a breach at any one of them doesn't threaten the others. If you reuse even one password across two important accounts, you've handed an attacker the keys.
+
+A password manager to make habit #1 possible. You cannot memorise 200 unique strong passwords. Nobody can. A password manager does it for you. The recommendation: Bitwarden — free forever, open source (anyone can audit the code), works on every device, and imports from your browser automatically. Alternatives include 1Password, Dashlane, and Keeper if you prefer paid options with more polish. Even your browser's built-in password manager (Chrome, Safari, Firefox) is better than reusing passwords manually. The "I don't trust putting all my passwords in one place" objection has the causality backwards: the alternative is reusing weaker passwords everywhere, which is strictly more dangerous.
+
+Two-factor authentication on anything that matters. 2FA means that even if your password is stolen — by a breach, by phishing, by a keylogger, by any method — the attacker still can't log in without your second factor (phone, app, or hardware key). Email, bank, password manager itself, primary social accounts, work accounts. All of these need 2FA. You already audited this on Day 3. If any of those five accounts was missing 2FA, today is the day you go back and fix it.
+
+Bonus habit: every six months, visit HaveIBeenPwned again and see which new breaches include your email. You'll find new ones every time. That's not a failure on your part — it's a sign that the sites you use keep getting breached and there's nothing you can do about it except make sure each breach can't spread to your other accounts.
