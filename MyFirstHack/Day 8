@@ -1,0 +1,9 @@
+Day 8 of 90 with @MyFirstHack. Week 2 begins — and it starts with passwords.
+
+I just ran the built-in security check on my browser's saved passwords. 5 of them were flagged as compromised. I'd never looked at that list before today.
+
+Today's lesson: complexity rules are security theatre. Length beats complexity. A different password for every site beats both. And two-factor authentication beats everything — because the strongest password in the world dies the moment you type it into the wrong login page.
+
+82 days left. The machines were easier. The humans start now.
+
+#myfirsthack
