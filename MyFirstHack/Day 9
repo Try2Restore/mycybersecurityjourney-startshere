@@ -1,0 +1,30 @@
+Day 9 of 90 with @MyFirstHack. Today was phishing — the attack involved in roughly 70-90% of successful cyberattacks on earth.
+
+I took Google's phishing quiz. Scored 7/8.
+
+Google's Jigsaw team built a free phishing quiz that presents you with 8 real-looking emails and asks you to decide whether each one is phishing or legitimate. It's been publicly available since 2019 and it's genuinely good.
+
+Here's what makes it hard: the "legitimate" emails in the quiz are also from companies you'd recognise. Some of the phishing ones are perfectly written. You have to spot the tells (sender domain mismatch, link destination mismatch, requests that feel off) rather than relying on gut feel. Security professionals regularly score 6 out of 8.
+
+Go to `phishingquiz.withgoogle.com`. If that URL is broken, search for "Google phishing quiz" in any search engine.
+The quiz will ask for a name and email before starting — you can put anything. It's just for the quiz, not a signup.
+Take it honestly. Don't Google any of the emails while you're in the quiz. Use only your gut plus what you learned today.
+For each email, click on the parts of the message that made you suspicious. The quiz shows you the correct answer and explanation after each question.
+
+Every phishing email pulls one or more of three psychological levers.
+
+Urgency. "Your account will be closed in 24 hours." "Your package could not be delivered — confirm your address within 12 hours." "Unusual sign-in detected — act now." Urgency bypasses System 2 (slow, deliberate) thinking and forces you into System 1 (fast, instinctive). When you're in System 1, you click first and evaluate later.
+
+Authority. "From the CEO." "From IT." "From HMRC." "From your bank." Authority triggers a compliance response built into every human since childhood. The more senior the apparent sender, the more likely you are to act before questioning. Attackers know exactly which authority figures your organisation responds to.
+
+Curiosity. "Someone has shared a document with you." "You have 3 unread voicemails." "Payment confirmation — $847.39 charged to your card." Curiosity is the weakest lever on paper but devastating in practice, because it gets you to the link before you've even started evaluating legitimacy.
+
+There's a fourth factor nobody talks about: decision fatigue. Your 200th email of the day is three to five times more likely to trick you than your second. After hours of small decisions, your brain starts taking shortcuts. Attackers know this, which is why targeted phishing campaigns fire in the late afternoon, on Fridays, and right after major company events.
+
+Today's lesson: phishing defense isn't about being smart enough to spot a fake. AI makes modern phishing too good for that. It's about five structural habits that bypass the trap entirely — hover before clicking, never authenticate from an email link, 2FA on everything, treat urgency as a red flag, verify through a second channel.
+
+You don't have to out-think attackers. You just have to not click.
+
+81 days left.
+
+#myfirsthack
