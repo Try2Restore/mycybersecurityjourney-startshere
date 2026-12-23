@@ -27,3 +27,8 @@ Two-factor authentication on anything that matters. 2FA means that even if your 
 Bonus habit: every six months, visit HaveIBeenPwned again and see which new breaches include your email. You'll find new ones every time. That's not a failure on your part — it's a sign that the sites you use keep getting breached and there's nothing you can do about it except make sure each breach can't spread to your other accounts.
 
 2.....................
+
+Apart from the habits learnt, there are technical anti-phishing controls that organisations deploy — DMARC, SPF, DKIM, secure email gateways, DNS filtering.
+
+3.....................
+
