@@ -156,3 +156,94 @@ You've now seen what's underneath a webpage. Time to see if you can spot when so
 Google's research team Jigsaw built a free phishing quiz used to train journalists, activists, and political campaign staff worldwide. It shows you 8 emails — some real, some phishing — and asks you to call each one. After every answer, it walks you through exactly which clues you should have spotted: the sender domain, the URL behind the link, the visual giveaways.
 
 5.....................
+
+HTTP sends data in plain text — anyone watching the network can read it. HTTPS encrypts the conversation so only your browser and the server can read it. The "S" stands for Secure, but secure only means one specific thing.
+
+HTTPS protects the channel, not the destination. The padlock proves the conversation is private. It does not prove the person on the other end is who you think they are.
+
+The push to HTTPS started in earnest after that. In 2014, only about half of web traffic was encrypted. Today it's around 95%. Browsers now flag HTTP sites as "Not Secure." Search engines rank HTTPS sites higher. Free certificates from a non-profit called Let's Encrypt removed the cost barrier. The web fixed itself, mostly.
+
+When the padlock appears in your browser, three specific things have happened, in order:
+
+1. Your browser and the server agreed on encryption. They negotiated which cipher to use, exchanged keys, and set up an encrypted tunnel. From this point on, everything sent between them is scrambled to anyone listening.
+
+2. The server presented a certificate. A small file that says "I am bbc.co.uk, and here's my proof." Your browser checks that proof.
+
+3. A trusted third party vouched for that certificate. This is the part most people miss. Your browser doesn't just take the server's word for it. The certificate has to be signed by a Certificate Authority — a company browsers have agreed to trust. Companies like DigiCert, Sectigo, GlobalSign, and the non-profit Let's Encrypt.
+
+Notice what the padlock does not prove:
+
+It does not prove the site is who you wanted to visit. paypa1.com (with a number 1) can have a perfectly valid padlock. So can paypal-secure-login.com. The padlock just confirms it's really them, where "them" is whoever owns that domain.
+
+It does not prove the site is safe. Phishing sites use HTTPS routinely. Around 71% of malware in 2025 now arrives over encrypted connections. The padlock gives attackers the same legitimacy signal it gives the bank.
+
+It does not prove the company is reputable. Anyone can get a free certificate for a domain in five minutes. The bar to clear is "I control this domain," not "I am trustworthy."
+
+Here's the part most courses skip. The certificate model only works if every Certificate Authority does its job perfectly. There are roughly 200 of them. They live in different countries, under different governments, with different security practices. Your browser trusts them all equally.
+
+If any one of them issues a fraudulent certificate, an attacker can impersonate any website on the internet, with a real, working padlock.
+
+You're not going to be auditing certificate authorities on your first day in a SOC role. But you will be looking at suspicious URLs, and HTTPS literacy is going to come up immediately. Here's what trained eyes look at when a padlock is on screen.
+
+The domain itself, character by character. Not the page logo. Not the look of the page. The actual domain in the URL. Phishers buy real certificates for lookalike domains all day long: netfl1x.com, amaz0n-account.com, appleid-secure.support. The padlock will be green and proud on every one of them.
+
+The certificate's subject and issuer. In Chrome, click the padlock → "Connection is secure" → "Certificate is valid." You'll see who the certificate was issued to (should match the company you expect) and who it was issued by (a CA name). A certificate for paypal.com should be issued to PayPal — not to a random reseller in a country PayPal doesn't operate from.
+
+Whether the certificate is recent and short-lived. Modern certificates expire fast — currently 90 days for Let's Encrypt, soon to be as short as 7 days across the whole industry. That's on purpose. Short lifespans mean a stolen or mis-issued certificate has a small window of damage. A certificate that's suspiciously brand new on a site you were expecting to have been around for years is a small flag worth noticing.
+
+The full URL, including subdomain. Attackers love subdomains. paypal.com.security-update.net is a domain on security-update.net, not on paypal.com. Read URLs from right to left, not left to right — the rightmost dot tells you who actually owns it.
+
+Maya having HTTPS isn't the end of her security story. It's the start. Her checkout page is encrypted in transit, but:
+
+The card data still has to be processed somewhere. If her payment processor stores it badly, HTTPS doesn't help.
+
+A phishing site could spin up maya-clothing-checkout.com with its own valid certificate and steal her customers' details with a perfect padlock.
+
+Malicious JavaScript injected into her real checkout page could read the form before HTTPS even ships the data anywhere — Day 11 territory.
+
+You're going to look at a real HTTPS certificate — the same way an analyst does — on a site you trust.
+
+Open your browser and go to `https://www.bbc.co.uk` (or any major site you use — your bank, Amazon, Gmail).
+
+In Chrome or Edge: Click the padlock icon in the address bar → "Connection is secure" → "Certificate is valid." A certificate viewer will pop up.
+
+In Firefox: Click the padlock → "Connection secure" → "More information" → "View Certificate."
+
+In Safari: Click the padlock → "Show Certificate."
+
+Look at three specific fields:
+
+Issued To (sometimes called "Subject" or "Common Name") — should be the domain you're visiting, or the company that owns it
+Issued By (sometimes "Issuer") — the Certificate Authority that signed it. Common names you'll see: DigiCert, Sectigo, GlobalSign, Let's Encrypt, Google Trust Services, Amazon
+Valid From / Valid Until — the certificate's lifetime. Note how short the window often is.
+
+You're going to look at the rare modern site that deliberately refuses to use HTTPS — and watch how your browser reacts.
+
+Visit `http://neverssl.com`. The http is intentional. Yes, it still works. Yes, that's the entire point of the site.
+
+Notice three things:
+
+The URL bar shows "Not Secure" instead of a padlock
+The browser may redirect you to a random-looking subdomain like `finefunoldmoon.neverssl.com` — that's deliberate, neverssl uses cache-busting subdomains so you genuinely get a fresh unencrypted connection every visit
+The site explains why it exists: hotel and airport Wi-Fi captive portals (the "accept our terms" pages) only fire when you try to load an unencrypted site. Modern browsers force HTTPS so aggressively that these portals often can't intercept you. neverssl is the workaround.
+Now open a normal site you trust — bbc.co.uk, amazon.co.uk, your bank — in another tab. Look at the address bar. Padlock present. No warning.
+
+Open DevTools on the HTTPS site (right-click → Inspect → Security tab in Chrome, or Network tab → click any request → Headers). You'll see references to the TLS version negotiated — most likely TLS 1.3, the current modern standard. Now do the same on neverssl. No TLS information at all, because there's no encryption to negotiate.
+
+You're going to run a free professional-grade test on a real website's HTTPS configuration — the same test security teams use to audit their own production sites.
+
+Go to `ssllabs.com/ssltest`. It's a free tool from Qualys, used by SOC analysts and infrastructure engineers worldwide.
+
+Type in a domain you care about. Good options:
+
+Your bank
+Your email provider (gmail.com, outlook.com, proton.me)
+Your employer's public website
+A small-business or independent shop you've bought from
+The MyFirstHack site itself if you want — myfirsthack.com
+Tick the "Do not show the results on the boards" box if you don't want the result publicly listed, then click Submit. The test takes 1-2 minutes to run.
+
+You'll get back a graded report — A+, A, B, C, or worse. Below the grade, the report breaks down exactly which TLS versions the site supports, which ciphers, whether it has known vulnerabilities, and how its certificate chain is configured. This is the same report a professional would generate during a security audit.
+
+6.....................
+
