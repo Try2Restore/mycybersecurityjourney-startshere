@@ -1,0 +1,11 @@
+Day 11 of 90 with @MyFirstHack.
+
+I just opened the developer tools on a website I use every single day, and watched it make over 107 separate network requests in the time it took to load.
+
+A week ago I would have called that page "loaded." Today I can see it's still talking to a dozen different servers, running scripts from companies I never heard of, and that every one of those connections is a place security has to hold up.
+
+The web is way bigger than what you see.
+
+79 days left.
+
+#myfirsthack
