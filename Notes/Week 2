@@ -77,3 +77,82 @@ When the archive arrives, open it and just look. Look at how much data is there.
 Bonus while you wait: Go to `myactivity.google.com` and scroll through the real-time view of what Google has recorded about you. Search history. YouTube views. Voice commands. Ads interactions. This gives you an immediate payoff without waiting for the export.
 
 4.....................
+
+A modern browser does the job of:
+
+A renderer (turning code into the page you see)
+
+A script engine (running the JavaScript that makes pages interactive)
+
+A network client (making hundreds of requests in the background)
+
+A storage system (cookies, cache, local data)
+
+A security boundary (deciding what one website is allowed to do to another)
+That last one is the part that matters most for cybersecurity.
+
+You type bbc.co.uk and press Enter. Here's what your browser does in roughly the order it does it. We covered some of this on Days 5 and 7 — today we zoom into the parts a security analyst actually cares about.
+
+1. DNS lookup — Your browser asks "what's the IP address for bbc.co.uk?" (Day 7 territory.)
+
+2. TCP connection — Your browser opens a network connection to that IP. Like a phone line, before the conversation.
+
+3. TLS handshake — If the URL starts with `https://`, the browser and the server negotiate encryption. We'll cover this properly tomorrow.
+
+4. HTTP request — Your browser sends a polite text-based message that essentially says "please send me the homepage."
+
+5. HTTP response — The server replies with the HTML of the page, plus instructions on what else to fetch.
+
+6. Resource fetching — The browser reads the HTML and discovers it needs more stuff: images, fonts, scripts, stylesheets. It makes another request for each one. A typical news site triggers 100+ extra requests.
+
+7. Rendering — The browser parses the HTML, applies the CSS, runs the JavaScript, and paints the page on your screen.
+
+8. Ongoing chatter — Even after the page is "loaded," scripts in the background keep talking to servers. Analytics. Ads. Live updates.
+
+DNS can be poisoned. TCP can be hijacked. TLS can be downgraded. HTTP responses can be tampered with. Resources can be replaced. Scripts can be malicious. Background chatter can leak your data.
+
+A useful mental model. When you visit a website, you're seeing the front-end — the HTML, CSS, and JavaScript that runs in your browser. You can right-click any page and select "View Page Source" to see it. This part of the web is public. Anyone can read it.
+
+Behind that is the back-end — the servers, databases, and code running on the company's infrastructure. You never see it directly. It's where Maya stores her customer orders, her product catalogue, the addresses she ships to. The back-end is private.
+
+The conversation between front-end and back-end happens through APIs — predictable little doorways the front-end uses to ask the back-end questions. "Get me this user's orders." "Add this item to the cart." "Send a password reset email."
+
+For a security analyst, this distinction matters because:
+
+Front-end attacks target what runs in the user's browser. Cross-site scripting, malicious extensions, fake login pages.
+
+Back-end attacks target the server. SQL injection, broken authentication, leaked databases.
+
+A weak front-end means your data gets stolen as it passes through. A weak back-end means attackers get the entire customer list at once.
+
+Strip away the complexity and every web page is built from three layers:
+
+HTML — the structure. This is a heading. That is a paragraph. Here is a button.
+
+CSS — the style. Make the heading blue. Center the paragraph. Round the button corners.
+
+JavaScript — the behaviour. When the user clicks the button, fetch their orders and show them.
+
+HTML carries forms. Forms are how attackers harvest credentials on phishing pages. Every fake login page you'll analyse later is HTML mimicking a real one.
+
+CSS can hide things. Attackers use invisible CSS to hide malicious links inside legitimate-looking text.
+
+JavaScript runs code in your browser. This is the most dangerous of the three. A malicious script can read what you type, send your cookies to an attacker, or rewrite the page in front of your eyes.
+
+The separation matters defensively. Modern browsers and security tools let defenders control each layer independently — for example, Content Security Policy headers tell the browser exactly which sources are allowed to provide JavaScript on a given page. The HTML and CSS keep working normally, but unauthorised JavaScript gets blocked. Understanding the layers is what makes this kind of targeted defence possible. If you just thought of a 'web page' as one big blob, you couldn't do this.
+
+A little task: Apart from View Page Source  to look at webpage structure. This time, right-click and select "Inspect" instead of "View Page Source." (Or press F12 on Windows, Cmd+Option+I on Mac.)
+
+This opens the browser's DevTools — the same panel real web developers and security analysts use to investigate pages. Click around the tabs at the top. The two that matter most for cybersecurity:
+
+Elements — the live HTML tree. You can hover over any line and watch the corresponding part of the page light up.
+
+Network — every single request the page is making. Reload the page (F5) with this tab open and watch the list explode.
+
+The Network tab is the one. Every row is a separate request your browser made — for HTML, images, scripts, fonts, tracking pixels. Click any row to see the full request and response. This is exactly how you'd start investigating a suspicious page in a real SOC role.
+
+You've now seen what's underneath a webpage. Time to see if you can spot when someone's using that knowledge against you- another task:
+
+Google's research team Jigsaw built a free phishing quiz used to train journalists, activists, and political campaign staff worldwide. It shows you 8 emails — some real, some phishing — and asks you to call each one. After every answer, it walks you through exactly which clues you should have spotted: the sender domain, the URL behind the link, the visual giveaways.
+
+5.....................
