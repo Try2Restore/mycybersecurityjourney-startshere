@@ -32,3 +32,46 @@ Apart from the habits learnt, there are technical anti-phishing controls that or
 
 3.....................
 
+Three categories. PII, credentials, proprietary. Every breach you'll ever read about lives primarily in one of these buckets — sometimes more than one, since sophisticated attacks often steal credentials to reach proprietary data or PII.
+
+The pattern to remember: permanence + leverage = value. When you're assessing any data, those are the two axes. PII is highly permanent. Credentials have high leverage. Proprietary data varies on both axes depending on what it is. Attackers know exactly where each dataset sits on this map. After today, so do you.
+
+Here's the uncomfortable reality: you don't have full control over any of this. What you can do is develop the habit of knowing where your data lives. Security professionals call this data awareness — just being able to answer "who has my data and what category is it?" for the major services in your life.
+
+There are many ways to classify data. The formal frameworks — NIST, ISO 27001, data classification levels like Public/Internal/Confidential/Restricted — exist for good reasons.
+
+Three questions. What's here — what category — who wants it. That's the starting point for every security decision, from "should we patch this server tonight" to "should we even build this feature."
+
+The three questions every security pro asks
+Here's the mental tool you're walking away with today, and you'll use it for the rest of this course.
+
+Whenever a security professional looks at any system — a new app the company is adopting, a piece of their own infrastructure, a competitor's product, a website they're auditing — they run three questions in their head, in this order.
+
+Question 1: What data does this hold?
+
+Not "how does this work technically." Not "what features does it have." Data first. If you can't answer this, you can't assess anything else. Sometimes the answer is obvious (a customer database holds customer records). Sometimes it requires digging (a logging system holds IP addresses, session identifiers, and sometimes more than anyone realised). The starting question is always: what's in here?
+
+Question 2: Which of the three categories?
+
+PII? Credentials? Proprietary? Often a mix. Being able to name the categories tells you immediately what attack patterns apply, what regulations apply (GDPR for PII in the UK/EU, HIPAA for medical records in the US, SOX for financial data, etc.), and how breach-worthy this system is.
+
+Question 3: Who would want it, and what would they do with it?
+
+This is threat modelling. The answer to this shapes everything: how hard attackers will try, what kind of attackers (criminals, nation-states, insiders, activists), and what the worst-case scenario looks like. A system holding public meeting minutes needs very different defences from a system holding the admin credentials for your production environment.
+
+Three questions. What's here — what category — who wants it. That's the starting point for every security decision, from "should we patch this server tonight" to "should we even build this feature."
+
+TASK:
+Request your Google data export
+You have a legal right — under GDPR in the UK and EU, CCPA in California, and similar laws in most jurisdictions — to request a copy of every piece of data a company holds about you. Most people have never exercised this right. You're going to exercise it today.
+
+Google makes this process unusually clean. The tool is called Google Takeout, and it lets you download an archive of every piece of data Google holds across all their services: Gmail, Search history, YouTube history, Drive files, Photos, Maps location history, Chrome data, and dozens more.
+
+Go to `takeout.google.com`. Sign in with your main Google account.
+You'll see a list of every Google service, with all of them selected by default. Scroll through it — notice how many services you didn't realise were holding data on you.
+For this first export, click "Deselect all" and then manually re-select just 3-4 services: Gmail, Chrome, My Activity, and Maps (Timeline). A full export can be 50GB+ and take days. A focused export is usually a few hundred MB and arrives in a few hours.
+Scroll to the bottom, click "Next step", keep the default delivery options (email download link, one-time export, .zip format), and click "Create export".
+You'll get an email from Google when the export is ready, typically within a few hours to 24 hours. The email contains a download link valid for 7 days.
+When the archive arrives, open it and just look. Look at how much data is there. The search history alone. The location timeline — every place you've been that had location services on. The emails. This is one company. Imagine what the aggregate across all the companies holding your data looks like.
+
+Bonus while you wait: Go to `myactivity.google.com` and scroll through the real-time view of what Google has recorded about you. Search history. YouTube views. Voice commands. Ads interactions. This gives you an immediate payoff without waiting for the export.
