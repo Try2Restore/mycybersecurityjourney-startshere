@@ -247,3 +247,71 @@ You'll get back a graded report — A+, A, B, C, or worse. Below the grade, the 
 
 6.....................
 
+The web is stateless — every page request stands alone. Cookies were invented to give it memory. They're the pass that the browser hands back to the server on every visit.
+
+A cookie is just a small piece of text with a name, a value, an expiry, and some security flags. The value is usually a long random ID — a pointer to the real record stored on the server.
+
+Of all the cookies a site sets, one type matters more than any other to a security analyst: the session cookie.
+
+A session cookie is the one that proves you're logged in. It's the one the server checks every time you load a new page after signing in. If you have it, the site treats you as the logged-in user. If you don't, you're a stranger who needs to authenticate again.
+
+This is why session hijacking — stealing someone's session cookie — is one of the most consequential attacks on the modern web. It bypasses passwords. It bypasses two-factor authentication. If the user has already passed those checks and got a cookie, the attacker who steals that cookie skips all of it.
+
+Firesheep showed the world that cookies travelling over plain HTTP could be stolen with one click. The industry's response — universal HTTPS — wasn't voluntary. It was forced.
+
+Cookie security isn't magic — it's four flags developers either set or forget. Secure, HttpOnly, SameSite, and a sensible expiry. Most cookie-theft incidents trace back to one of these missing.
+
+In Firefox: Click the Storage tab at the top of DevTools, then click Cookies in the left sidebar.
+
+You'll see a table. Every row is one cookie. The columns to look at:
+
+Name — what the cookie is called. Look for ones with `session`, `auth`, `sid`, `token`, or similar. Those are the keys to the kingdom.
+Value — the actual data. Often a long random string, sometimes hundreds of characters.
+Expires / Max-Age — when the cookie stops being valid.
+Secure and HttpOnly — checkboxes or "true/false" columns. On any well-built site, the session cookie should have BOTH set to true.
+SameSite — usually "Lax", "Strict", or "None".
+
+You're going to watch a session cookie move from server to browser in real time. This is the most concrete way to understand how login state works.
+
+Pick a site you're NOT currently logged into (or open a new private/incognito window). A simple option: go to github.com in incognito.
+
+Open DevTools BEFORE you log in. Click the Network tab. Tick "Preserve log" if you see it.
+
+Now log in (use a test account if you don't want to log into a real one — github.com lets you sign up for a free account in 30 seconds).
+
+Watch the Network tab. As you log in, hundreds of requests will appear. Find the one for the login submission — usually called something like `session`, `login`, or `signin`.
+
+Click that request. Look at the Response Headers in the right panel. You're looking for headers called `Set-Cookie`. You'll see one or more — these are the server saying to your browser, "remember this for next time."
+
+Now look at any subsequent request — click any other row. In the Request Headers for that row, look for a `Cookie` header. There it is — the same cookie value, now being sent BACK to the server with every request you make.
+
+You're going to do something most people in tech never do: edit a real cookie in a real browser, watch it break a real login, then put it back. The fastest way to internalise what a session cookie is, is to take one away.
+
+You need a browser extension to make this easy. Both Chrome and Firefox have free ones.
+
+In Chrome / Edge: install the Cookie-Editor extension from the Chrome Web Store (search "Cookie-Editor" — the one by cgagnier, ~600k+ users)
+In Firefox: install Cookie-Editor from the Firefox Add-ons store
+Pick a low-stakes site you're logged into — NOT your bank, NOT your email. Something you can log out of and back into without consequence: a forum account, a free online tool, a free GitHub account, etc. Do not do this on accounts you can't afford to lose access to.
+
+Make sure you know the password — you'll need it to log back in.
+
+Now:
+
+1. Visit the site. Confirm you're logged in.
+
+2. Click the Cookie-Editor extension icon in your browser toolbar. You'll see all the cookies for that site.
+
+3. Find the session cookie — usually named something with `session`, `auth`, `sid`, or `token`. Note the name.
+
+4. Click the cookie to expand it. Change one or two characters in the value field — for example, change a `7` to an `8`. Click Save.
+
+5. Refresh the page.
+
+Watch what happens. The site will treat you as a stranger. You'll be logged out, or shown a login screen, or rejected outright. You did not change your password. You did not log out. You changed one character in a small text file — and the site lost all knowledge of you.
+
+Now log back in normally. The site issues you a fresh, valid cookie, and you're back.
+
+You've just experienced session-cookie theft from the inside. An attacker who steals a valid cookie isn't doing anything more sophisticated than what you just did — except the cookie they steal still works, because they didn't break it. They just copied it.
+
+7.....................
+
