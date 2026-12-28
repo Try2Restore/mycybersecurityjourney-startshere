@@ -315,3 +315,20 @@ You've just experienced session-cookie theft from the inside. An attacker who st
 
 7.....................
 
+Your home Wi-Fi router is one device doing three jobs: a network gateway, a security boundary, and a piece of software that might be a decade out of date. All three matter.
+
+Two passwords protect your home network: the Wi-Fi password and the router admin password. Most people change the first and never touch the second. The second is the one that matters more.
+
+The Wi-Fi encryption protocol you're using matters. WPA3 is the current standard. WPA2-AES is acceptable. Anything older is broken. Most people have no idea which one their router is on.
+
+The "open Wi-Fi will steal your bank password" era ended with universal HTTPS. The new threats are subtler: evil twin networks, DNS manipulation, metadata surveillance. A VPN handles most of them.
+
+A home network audit takes ten minutes and follows a fixed list: admin password, encryption mode, Wi-Fi password strength, firmware date, guest network, remote management, connected devices. Same list a SOC analyst uses on a small-business assessment.
+
+You're going to walk through the same network audit a SOC analyst would do on a small-business engagement — on your own equipment. Most people who use Wi-Fi every day have never done this. Today you will have.
+
+You need two things: your router's admin URL and admin password. The URL is usually `http://192.168.0.1` or `http://192.168.1.1` — try both. The admin password is on a sticker on the back of the router OR in the welcome documentation from your ISP, OR (hopefully) something you've set yourself.
+
+You're going to find out, concretely, how long your current Wi-Fi password would take to crack. Not in vague terms — in seconds, hours, or years.
+
+Go to `bitwarden.com/password-strength` OR `security.org/how-secure-is-my-password`. Either is a reputable, client-side tool — your password is checked in your browser and never sent to a server. Don't use random sketchy "password checkers" you find via search.
