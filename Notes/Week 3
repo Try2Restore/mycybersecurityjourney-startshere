@@ -1,0 +1,263 @@
+A phishing email is the most common attack on the modern web. Every SOC analyst, regardless of seniority or specialism, can analyse one.
+
+1. Source a real phishing email to analyse
+
+2. Read the headers to find out where it actually came from
+
+3. Investigate the URLs and attachments safely, without clicking
+
+4. Identify the social engineering technique the attacker used
+
+5. Write the SOC-style incident report
+
+Each step uses tools that real analysts use every day. VirusTotal, URLScan.io, the email source viewer, the same SOC ticket format that gets filed in Splunk SOAR or ServiceNow. None of these are toy versions. You're using the actual machinery.
+
+The work splits into five steps, and they map almost exactly to what a Tier 1 SOC analyst does on a real phishing ticket:
+
+1. Source a real phishing email to analyse
+
+2. Read the headers to find out where it actually came from
+
+3. Investigate the URLs and attachments safely, without clicking
+
+4. Identify the social engineering technique the attacker used
+
+5. Write the SOC-style incident report
+
+Each step uses tools that real analysts use every day. VirusTotal, URLScan.io, the email source viewer, the same SOC ticket format that gets filed in Splunk SOAR or ServiceNow. None of these are toy versions. You're using the actual machinery.
+
+There are three rules a professional analyst follows when handling suspicious emails, and you'll follow them too.
+
+Never click any link in a suspicious email. Not "to see what happens." Not in incognito mode. Not "just to check." Hover over links to read where they go. Right-click and "copy link address" if you need to paste them into an analysis tool. The whole point of phishing is that landing on the page can be enough.
+
+Never download or open attachments. If you need to investigate a file, the safe way is to grab its hash (a fingerprint of the file content) and check the hash against known-malware databases. We'll cover this. Don't open the file itself, even briefly, even if it looks harmless.
+
+If you're not sure about something, stop. Real SOC analysts work in isolated environments called sandboxes for exactly this reason. You don't have a sandbox. Your laptop is your work device. When in doubt, document and move on. The point of analysis is what you can learn safely.
+
+PhishTank (operated by Cisco Talos) is a public archive of verified phishing URLs. It does not have full email samples, but it has thousands of confirmed phishing URLs you can analyse. Use this if you genuinely cannot find a phishing email anywhere in your accounts. Visit `phishtank.com`, browse the recent submissions, and pick a URL to use as your case study (you will skip the email-header-specific parts of Step 2 and analyse just the URL).
+
+If your email is from PhishTank (Option C in Step 1), skip the SPF/DKIM/DMARC parts and capture as much as you can about the URL itself.
+
+Email headers are the metadata most people never see. They are a forensic goldmine. You are going to view the full source of your chosen email and read the headers like an analyst.
+
+To view the source:
+
+Gmail (web): Open the email. Click the three dots in the top right of the email. Choose "Show original."
+Outlook (web): Open the email. Click the three dots → View → View message source.
+Apple Mail: Open the email. View menu → Message → All Headers (or Cmd+Shift+H).
+Yahoo Mail (web): Open the email. Click the three dots → View Raw Message.
+You will see a wall of text. Most of it is metadata about how the email travelled. The fields that matter:
+
+From: This shows what the sender wanted to display. It is trivially fakeable. Example: a phishing email might display "PayPal Security" but the actual address is `support@paypa1-secure.xyz`.
+
+Return-Path: Where bounced replies actually go. Often differs from the From: field on phishing.
+
+Received: chain. A series of "Received:" lines stacked on top of each other showing every server the email passed through. Read them from bottom to top — the bottom Received: is where the email originated. Look for: country mismatches (claims to be PayPal but originated in a server farm in a country PayPal does not operate from), suspicious hostnames, time zone oddities.
+
+Authentication-Results: This is the line that tells you whether SPF, DKIM, and DMARC passed. These three are anti-spoofing checks the receiving server runs against the sender's domain. On a legitimate email from a major brand, all three should pass. On a phishing email, at least one usually fails or is missing.
+
+SPF (Sender Policy Framework): does the sending server have permission to send mail for this domain?
+DKIM (DomainKeys Identified Mail): is the email cryptographically signed by the sender's domain?
+DMARC: what should the receiving server do if SPF and DKIM disagree?
+
+You will check every link in the email against two free, industry-standard analysis tools. You will not click any link. You will copy them, defang them if needed, and submit them to the tools.
+
+Extract the URLs without clicking:
+
+Hover over the link with your mouse. The actual destination URL appears at the bottom of your email client (or in a tooltip).
+Right-click → "Copy link address" (or your client's equivalent).
+Paste it somewhere safe, like a notes app.
+Submit to VirusTotal:
+
+VirusTotal is owned by Google and aggregates 70+ antivirus and threat intelligence engines. Go to `virustotal.com` → URL tab → paste the URL → submit. You will get a verdict from each engine. Even one or two engines flagging the URL as malicious is significant.
+
+Submit to URLScan.io:
+
+URLScan.io is a free sandbox that visits the URL inside a contained virtual browser and shows you exactly what an unsuspecting user would see, plus the network requests the page makes. Go to `urlscan.io` → paste the URL → choose "Public" scan → submit. You will get a screenshot of the destination page (often a fake login form), a list of all the resources the page loaded, and information about who hosts it.
+
+Look for these specific things:
+
+Lookalike domains: `paypa1.com` (number 1 instead of letter L), `paypal-secure.com` (added word), `paypal.com.security-update.net` (the real domain is security-update.net, not paypal.com)
+Recently registered domains: URLScan often shows when the domain was first seen. A domain registered last week impersonating a 25-year-old brand is a flag
+Hosted in unexpected places: PayPal's real infrastructure is on AWS / their own data centres. A phishing PayPal site is often on a free hosting service, a hacked WordPress site, or a sketchy registrar
+Attachments (if any):
+
+Do not open the attachment. Get its hash instead:
+
+Save the attachment WITHOUT opening it (most clients let you save without preview)
+On Mac: open Terminal, type `shasum -a 256 [path-to-file]` and press Enter
+On Windows: PowerShell → `Get-FileHash -Algorithm SHA256 [path-to-file]`
+The output is a long string of letters and numbers. That is the file's SHA-256 hash. Copy it, then submit to VirusTotal's "Search" tab. VirusTotal will tell you if the hash has been seen before and what engines flagged it.
+
+Phishing is technical at the surface, but the attack is psychological underneath. Every phishing email tries to bypass the recipient's critical thinking using one of a small number of well-documented emotional triggers. Naming the technique is part of a real SOC report because it tells the org which awareness training to push.
+
+The five most common techniques:
+
+Authority. The email impersonates someone with power over the recipient. The CEO ("urgent — wire transfer needed before I land"). IT ("we need to reset your account"). HMRC, the IRS, the bank, a regulator. The recipient is meant to feel that pushing back is risky.
+
+Urgency. A short deadline. "Confirm within 24 hours or your account will be suspended." "Your refund expires today." Urgency overrides the brain's normal "let me think about this" response.
+
+Fear. A threat of negative consequence. "Your account has been compromised." "Suspicious activity detected." "Legal action will follow." Fear makes people click before reading.
+
+Reward. An offer too good to lose. "You've won a £500 voucher." "Tax refund waiting." "Your package is ready." Reward exploits hope and excitement.
+
+Familiarity. The email mimics a service the recipient genuinely uses. The visual design copies the real brand. The language sounds plausible. Familiarity exploits routine — the recipient processes it as one of the hundreds of legitimate emails they get from that brand every year.
+
+Most phishing emails combine two or three of these. A "your bank account has been suspended (fear), confirm within 24 hours (urgency) by clicking here (familiarity)" cocktail is the standard pattern.
+
+Milestone Day — This task builds your portfolio
+Phishing Email Analysis
+Day 15 of 90 · Understanding the Digital World
+
+Today's Lesson
+Lesson Complete
+
+Scroll down to continue with the hands-on experience
+
+Review Lesson
+Hands-On Experience
+
+STEP 1
+— Source a real phishing email
+
+STEP 2
+— Read the email headers
+
+STEP 3
+— Analyse the URLs and attachments safely
+
+STEP 4
+— Identify the social engineering technique
+Task 5 of 5
+4/5 complete
+STEP 5
+Write the SOC-style incident report
+Time to put it together. Open a blank document — Notes, Word, Google Docs, anything. Use the template from the lesson. Fill in each section with what you captured in Steps 1-4.
+
+The report should fit on one page. Every section should be one to three sentences, except IOCs which are bullet lists. Brevity is part of the format. Real SOC tickets are read fast by people who triage hundreds a day.
+
+The template again, for reference:
+
+============================================================
+ PHISHING EMAIL ANALYSIS REPORT
+============================================================
+
+Analyst:        [Your Name]
+Analysis Date:  [Today's Date]
+Engagement:     Suspected Phishing Email Triage
+Methodology:    Headers > Sender > Content > Links > Verdict
+
+
+------------------------------------------------------------
+ 1. EMAIL METADATA
+------------------------------------------------------------
+
+Subject:        [e.g. "Your Microsoft 365 account has been suspended"]
+From (display): [e.g. "Microsoft Security Team"]
+From (actual):  [e.g. security-noreply@m1cr0soft-verify.com]
+Reply-To:       [e.g. (same as From) or different address]
+Date received:  [e.g. 14 Mar 2026 03:42 UTC]
+Recipient:      [e.g. jane.doe@gmail.com]
+
+
+------------------------------------------------------------
+ 2. EXECUTIVE SUMMARY
+------------------------------------------------------------
+
+[Two to three sentences with verdict and reasoning.
+ Example: "Email confirmed as phishing. Sender domain
+ m1cr0soft-verify.com is a typosquat of microsoft.com,
+ registered 6 days ago via a registrar commonly abused
+ for phishing campaigns. The embedded link redirects to
+ a credential-harvesting page styled as the Microsoft
+ login screen. No legitimate Microsoft communication
+ originates from this domain."]
+
+
+------------------------------------------------------------
+ 3. HEADER ANALYSIS
+------------------------------------------------------------
+
+SPF:            [e.g. FAIL — sender IP not authorised for the
+                 claimed domain]
+DKIM:           [e.g. NONE — no signature present]
+DMARC:          [e.g. FAIL — alignment failed]
+
+Originating IP: [e.g. 185.243.214.97]
+IP Geolocation: [e.g. Russia / Moscow]
+Reverse DNS:    [e.g. no reverse record found]
+
+
+------------------------------------------------------------
+ 4. SENDER DOMAIN ANALYSIS
+------------------------------------------------------------
+
+Domain:           [e.g. m1cr0soft-verify.com]
+Registered on:    [e.g. 8 Mar 2026 (6 days before email sent)]
+Registrar:        [e.g. NameSilo]
+Privacy enabled:  [e.g. Yes]
+Domain age:       [e.g. 6 days]
+Lookalike of:     [e.g. microsoft.com — typosquat using "1" for "i"]
+
+
+------------------------------------------------------------
+ 5. CONTENT INDICATORS
+------------------------------------------------------------
+
+  [x] Urgency: "Your account will be suspended in 24 hours"
+  [x] Generic greeting: "Dear Customer"
+  [x] Spelling/grammar errors: [list them, e.g. "verifiy"]
+  [x] Mismatched branding: [e.g. logo is low-resolution]
+  [x] Authority impersonation: claims to be Microsoft
+  [ ] Threat: [e.g. "legal action will be taken"]
+  [ ] Reward bait: [e.g. "you have won..."]
+
+
+------------------------------------------------------------
+ 6. LINK ANALYSIS
+------------------------------------------------------------
+
+Visible link text:  [e.g. "Click here to verify your account"]
+Actual URL:         [e.g. https://ms-account-verify.cf/login]
+Destination domain: [e.g. ms-account-verify.cf]
+URL shortener:      [e.g. No / Yes — bit.ly]
+HTTPS:              [e.g. Yes — but free Let's Encrypt cert
+                     issued 3 days ago]
+Landing page:       [e.g. Microsoft login page clone]
+
+
+------------------------------------------------------------
+ 7. VERDICT
+------------------------------------------------------------
+
+Classification:   [PHISHING / SPAM / LEGITIMATE / UNCERTAIN]
+Confidence:       [HIGH / MEDIUM / LOW]
+Severity:         [HIGH / MEDIUM / LOW]
+
+Reasoning: [One paragraph explaining the verdict. Cite the
+strongest evidence — typosquatted domain, recent registration,
+failed authentication, credential-harvesting landing page.]
+
+
+------------------------------------------------------------
+ 8. RECOMMENDED ACTIONS
+------------------------------------------------------------
+
+If you received this email:
+  [x] [e.g. Do not click any links]
+  [x] [e.g. Report to your email provider (mark as phishing)]
+  [x] [e.g. Forward to phishing@microsoft.com if impersonating]
+  [x] [e.g. Delete after reporting]
+
+If you clicked the link:
+  [ ] [e.g. Change password on the real Microsoft account]
+  [ ] [e.g. Enable 2FA if not already on]
+  [ ] [e.g. Check account for unauthorised sessions]
+  [ ] [e.g. Scan device for malware]
+
+
+============================================================
+ END OF REPORT
+============================================================
+
+2.....................
