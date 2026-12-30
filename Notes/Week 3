@@ -261,3 +261,32 @@ If you clicked the link:
 ============================================================
 
 2.....................
+
+The phone in your pocket is the most-attacked device most people own. It is also the device most people protect the least.
+
+Mobile and desktop are not the same threat model at different sizes. Five differences make mobile distinct: sandboxed apps, permission grants, manufacturer-gated updates, message-layer attacks, and biometric auth.
+
+Pegasus shows what mobile compromise looks like when an attacker has no budget limit. The skills it requires are now industrial. Phones are surveillance platforms by accident of design — the question is who gets to use that surveillance.
+
+Mobile attacks rarely need Pegasus-grade sophistication. The day-to-day threats are smishing, malicious apps, sideloaded malware, and stolen unlocked devices. All five are attacks an analyst sees regularly.
+
+A mobile audit is six checks: OS version, app permissions, lock screen, SMS 2FA exposure, app inventory, and Find My / Lockdown Mode.
+
+Report the smishing message to your carrier — in most countries you can forward it free to 7726 (which spells "SPAM" on a phone keypad). This actually works. Carriers use those reports to block the sending numbers.
+
+This is how to file a formal phishing report. This is something SOC analysts and threat intelligence researchers do daily. Today you join the same workflow.
+
+If a smishing message contained a URL, you have your candidate. If not, look at any phishing email in your spam folder that contains a link.
+
+Go to `https://phishtank.org/` (or the modern equivalent — search "PhishTank" if the URL has changed) and follow the submission process. PhishTank is operated by Cisco Talos and is one of the public databases used by browsers, email providers, and security tools to block phishing URLs. Your submission may help block the URL for thousands of other people.
+
+Alternative: Google has its own reporting form at `safebrowsing.google.com/safebrowsing/report_phish/`. Microsoft has one for Outlook users. Pick whichever fits your context.
+
+You'll need to provide:
+
+The phishing URL itself
+The brand it's impersonating
+Any context about how you received it
+
+3......................
+
