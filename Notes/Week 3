@@ -394,3 +394,111 @@ Important note on ethics: Shodan only indexes publicly accessible devices — lo
 
 4.....................
 
+Defending without understanding the attacker's process is shadowboxing. The frameworks today give you the structure that turns guesswork into method.
+
+Seven stages: Reconnaissance, Weaponisation, Delivery, Exploitation, Installation, Command and Control, Actions on Objectives. Memorise the order. Every targeted attack you ever read about will map to these stages.
+
+A real breach you already know, mapped to the framework you just learned. The kill chain isn't academic. It's how attacks actually unfold, and how defenders find places to interrupt them.
+
+You learned the Capital One breach yesterday from the defender's view. The same incident maps cleanly to the kill chain.
+
+Stage 1, Reconnaissance. Paige Thompson built a tool that scanned thousands of AWS accounts looking for one specific misconfiguration: a Web Application Firewall vulnerable to server-side request forgery. She wasn't hunting Capital One specifically. She was hunting any company with that flaw. Capital One was one of about 30 vulnerable accounts she found.
+
+Stage 2, Weaponisation. She crafted the SSRF request that would trick the WAF into asking AWS's metadata service for credentials. The "weapon" was a single carefully-shaped HTTP request.
+
+Stage 3, Delivery. She sent the request to Capital One's public-facing WAF. No email, no malware download. Just a normal-looking web request hitting a normal-looking endpoint. The defenders had no reason to flag it.
+
+Stage 4, Exploitation. The misconfigured WAF processed the request and queried the metadata service. The metadata service handed back temporary credentials. Compromise complete.
+
+Stage 5, Installation. No malware was installed. This is one of the things that made Capital One unusual. Thompson didn't need persistence in the traditional sense. The credentials she stole were valid for hours and she used them immediately. She returned to the same exploit when she needed fresh credentials.
+
+Stage 6, Command and Control. The "C2" here was simpler than usual. She just kept making AWS API calls from her own machine, using the stolen credentials, over Tor for anonymity. No malware reaching back to a control server. Just direct API calls that looked legitimate.
+
+Stage 7, Actions on Objectives. `aws s3 sync` against 700 buckets. 30 GB of data copied. 106 million records exfiltrated. The damage stage was a single command line, run for several hours.
+
+Look at the chain. The damage took hours. The stages leading up to it took weeks. If anyone at Capital One had been watching for unusual SSRF requests, unusual metadata service queries, or unusual `aws s3 sync` commands, the chain breaks somewhere before stage 7. Defence in depth means putting an interruption opportunity at every link.
+
+The kill chain is the simple narrative model. Real attacks bend it, loop it, and run stages in parallel. The model is still useful as a thinking tool. Just don't expect the bad guys to obey it.
+
+This is why the industry moved from "kill chain only" to a more granular framework: MITRE ATT&CK.
+
+The non-profit MITRE Corporation maintains a much more detailed framework called ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge). It is now the dominant framework in working cybersecurity, used by every SOC, every threat intelligence team, every red team, and every major defensive product.
+
+ATT&CK organises attacker behaviour at two levels.
+
+Tactics — the why. The attacker's goals at any given stage. ATT&CK has 14 tactics, including Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, and Impact.
+
+Techniques — the how. The specific methods used to achieve each tactic. Over 200 documented techniques and counting. Each has a unique ID. Phishing is T1566. Exploiting a public-facing application is T1190. Lateral tool transfer is T1570.
+
+When you read a real incident report from Microsoft, CrowdStrike, or Mandiant, you'll see entries like:
+
+"The actor gained initial access via T1190 (Exploit Public-Facing Application), achieved persistence through T1547.001 (Registry Run Keys), and exfiltrated data via T1041 (Exfiltration Over C2 Channel)."
+
+That is the standardised vocabulary of cybersecurity. Every defender, attacker, and tool talks about behaviour using these IDs. Learning to read ATT&CK is one of the fastest ways to sound and think like a working analyst.
+
+The framework is publicly available at `attack.mitre.org`.
+
+Here is the most important thing about both frameworks: they exist for defenders, not attackers. Lockheed Martin built the kill chain so defenders could think about where to put their detective and preventive controls. MITRE built ATT&CK so defenders could measure their coverage against real attacker behaviour.
+
+The defender's mantra: break the chain.
+
+Stop the attack at any stage and the later stages never happen. If you detect reconnaissance (stage 1) and block the IP, the attacker never delivers a weapon. If you catch the phishing email at delivery (stage 3), exploitation never fires. If you spot the C2 traffic (stage 6), the attacker can't exfiltrate.
+
+This is also why defence in depth matters. No single control catches everything. Email filters miss some phishing. Endpoint security misses some malware. Network monitoring misses some C2. But layered, each control catches what the previous one missed, and the attacker has to evade every layer to succeed.
+
+A real SOC analyst's daily work, in plain language, is: watch for behaviour that suggests an attacker is moving through the kill chain, and intervene at the earliest stage you can detect.
+
+You're going to do what every threat intelligence analyst does on day one: take a real-world incident and map it to the kill chain stages.
+
+Pick a major breach from the last 12-24 months. Good candidates if you don't know where to start:
+
+MGM Resorts (2023) — Scattered Spider social engineered an IT helpdesk
+Change Healthcare (2024) — ALPHV ransomware took down US prescription processing
+Snowflake customer breaches (2024) — credential stuffing into hundreds of customer accounts
+Microsoft Midnight Blizzard (2024) — password spray on a legacy account
+Okta support system breach (2023) — session token theft
+A breach in your own country or industry that you remember from the news
+Search for "[breach name] technical analysis" or "[breach name] kill chain" and read one or two articles describing how the attack actually unfolded.
+
+Now open a notes app and write the breach against the seven stages:
+
+Stage 1, Reconnaissance: what did the attacker know about the target before they struck?
+Stage 2, Weaponisation: what did they build or prepare?
+Stage 3, Delivery: how did they reach the target?
+Stage 4, Exploitation: what was the moment of initial compromise?
+Stage 5, Installation: how did they establish persistence (if at all)?
+Stage 6, Command and Control: how did they communicate with the compromised systems?
+Stage 7, Actions on Objectives: what was the actual damage or theft?
+Some stages may not apply. Note that explicitly. "No installation phase, attacker used valid credentials, not malware" is a real and meaningful answer.
+
+Then, look up the breach on `https://attack.mitre.org`. Click "Matrices" and then "Enterprise" to see the full ATT&CK matrix. Try to find at least two specific techniques (with T-numbers) that the attackers used. For example, if the breach involved phishing, that's T1566. If it involved credential stuffing, that's T1110.004.
+
+Today is the bridge: you're going to apply the kill chain to yourself.
+
+Pick one specific account or asset that would genuinely hurt to lose. Examples:
+
+Your primary email account (probably the master key to everything else)
+Your business or freelance bank account
+Your work email or work systems if you have access
+Your most sensitive cloud service (financial, medical, family)
+Your social media if it's tied to your livelihood
+Now write the kill chain against you. Be honest, be specific, and use what you actually know about your own digital footprint.
+
+Stage 1, Reconnaissance: What can a stranger learn about you from public sources in 30 minutes? Your full name, where you work, your job title, your hobbies, your family members' names, your pet's name, the city you live in. Search yourself on Google, LinkedIn, Instagram, and Facebook. That is your attack surface.
+
+Stage 2, Weaponisation: Given what they've learned, what attack would they craft? An email pretending to be from your bank? A LinkedIn message pretending to be a recruiter? A SMS pretending to be a delivery service?
+
+Stage 3, Delivery: Where would the attack land? Your inbox, your phone, your social DMs. Which channel are you most likely to react to fast?
+
+Stage 4, Exploitation: What's the most plausible click? The attachment you'd open without thinking. The link you'd follow because it looked legitimate.
+
+Stage 5, Installation: Once inside the account, how would they establish ongoing access? An auth token saved somewhere. An app password. An "alternative recovery email" they add to the account.
+
+Stage 6, Command and Control: What signals would they send to maintain control? Forwarding rules in your email. Filters that auto-delete certain notifications.
+
+Stage 7, Actions on Objectives: What would they do? Drain the account? Reset other accounts via "forgot password"? Impersonate you to your contacts? Sell the access?
+
+Then, for each stage, write one defence. Examples: MFA, reviewing connected apps regularly, specific words your bank would never use, a unique recovery email that isn't public.
+
+5.....................
+
