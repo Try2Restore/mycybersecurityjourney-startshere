@@ -290,3 +290,107 @@ Any context about how you received it
 
 3......................
 
+The cloud is just hardware in someone else's data centre, rented by the hour. The mystery is in the marketing, not the mechanism.
+
+Three companies — Amazon, Microsoft, Google — own roughly two-thirds of the global cloud market. Most modern systems you'll defend run on one of them. AWS literacy is now baseline.
+
+Cloud is a Lego kit. Compute, storage, identity, network, database, serverless. Each piece matters. Most breaches are misconfigurations between the pieces, not flaws in the pieces themselves.
+
+Compute (EC2 in AWS, Virtual Machines in Azure, Compute Engine in GCP). These are virtual computers — full operating systems running on shared hardware. When a developer says "spin up a server," they're creating an EC2 instance. The Capital One attacker we're about to meet found her way in through a compute instance.
+
+Storage (S3 in AWS, Blob Storage in Azure, Cloud Storage in GCP). Object storage — like a giant filesystem in the cloud. Your iCloud photos, your Netflix shows, your company's document backups. Most cloud breaches involve storage that was misconfigured to be public when it should have been private. The phrase "leaky S3 bucket" is so common in the industry that there's a famous database of them.
+
+Identity and Access Management (IAM). The rules engine. Who is allowed to do what, on which resource. Every cloud action (read this file, start that server, send this email) runs through IAM. Most cloud breaches are not zero-days in the cloud platform itself. They're bad IAM configurations giving the wrong people, or the wrong code, too much access.
+
+Networks (VPC, Virtual Networks, Subnets). Cloud-native versions of the network concepts you learned in Day 14. Same ideas (public, private, firewalled) implemented in software inside the cloud provider.
+
+Databases (RDS, DynamoDB, Cosmos DB, Cloud SQL). Managed databases. The provider runs the database software, you just use it.
+
+Serverless (Lambda, Azure Functions, Cloud Run). Code that runs only when triggered. No server to manage. Pay per execution. Common in modern web architectures.
+
+How long does it take to spin up a new server on AWS once you have an account?
+
+Roughly 60 seconds. You can launch a fresh Linux server, get its IP address, and SSH into it in about a minute. This speed is what makes cloud powerful — and what makes it dangerous when access controls are wrong, because attackers move at the same speed defenders do.
+
+Here's the concept that confuses every newcomer to cloud security, and the one you have to internalise.
+
+When something goes wrong in the cloud, who is responsible — you, or the cloud provider?
+
+The answer depends on what went wrong. Cloud providers operate under what's called a Shared Responsibility Model. The provider is responsible for security of the cloud — the physical buildings, the hardware, the underlying virtualisation, the network backbone. You are responsible for security in the cloud — your data, your access controls, your application code, your configurations.
+
+In practice, this means:
+
+AWS is responsible for: the physical security of its data centres, the underlying servers and storage hardware, the hypervisor (the software that runs virtual machines), patching its own internal systems
+
+You are responsible for: who has access to your S3 buckets, what permissions your IAM roles have, whether your data is encrypted, whether your firewall rules are sane, whether your application has a vulnerability.
+
+In March 2019, a former AWS engineer called Paige Thompson built a tool. The tool scanned the internet for AWS accounts that had misconfigured one specific component — a Web Application Firewall. She found about 30 vulnerable accounts. Capital One was one of them.
+
+What happened next is now the case study every cloud security professional learns. Step by step:
+
+1. Capital One had a Web Application Firewall (WAF) running on an AWS server (an EC2 instance). The WAF's job was to filter web traffic.
+
+2. The WAF was misconfigured in a way that allowed an attack called server-side request forgery (SSRF). Thompson sent a specifically crafted request that tricked the WAF into making a request to AWS's internal metadata service, which is a special endpoint inside every AWS server.
+
+3. The metadata service handed back temporary security credentials for the IAM role attached to that server. Those credentials were now in Thompson's hands.
+
+4. The IAM role had been given far too many permissions. It could read from over 700 S3 storage buckets containing Capital One customer data. The WAF had no business needing to read customer data, but the role had been over-provisioned.
+
+5. Thompson used the credentials to run `aws s3 sync` — a single command that copied 30 GB of data across 700 buckets to her own machine.
+
+The breach exposed 106 million credit card applications, including 140,000 Social Security numbers and 80,000 linked bank account numbers. 
+
+In a real SOC role, you'll often inherit a cloud environment and have to assess it. Here's the short list a security professional walks through, in roughly the order they'd run it.
+
+Public storage. Are any S3 buckets, Azure Blob containers, or Cloud Storage buckets accessible to the public internet that shouldn't be? Tools like AWS Trusted Advisor and Azure Security Center flag these automatically. They are still missed all the time.
+
+IAM permissions. Does any user, role, or service have more permissions than it needs? The principle the industry calls least privilege is the single most important defensive concept in cloud security. A WAF doesn't need to read S3. A logging service doesn't need to delete users. A backup script doesn't need admin access.
+
+Logging and monitoring. Is CloudTrail (AWS), Activity Log (Azure), or Cloud Audit Logs (GCP) switched on? These record every action taken in the account. Without them, you have no way to know what an attacker did. Capital One had logs, but no one was watching them in real time. The breach was eventually discovered because Thompson posted about it publicly.
+
+Multi-factor authentication on the root account. The root account is the master key to the entire cloud setup. If it doesn't have MFA, the entire account is one phished password away from compromise.
+
+Default encryption. Is data encrypted at rest by default? Modern cloud platforms make this easy, but it has to be switched on.
+
+Network exposure. What ports are open to the public internet? An accidentally-exposed database (no password, port 3306 open to the world) is one of the most common embarrassing breaches in the industry.
+
+Secrets management. Are passwords, API keys, and database credentials stored in proper secrets services (AWS Secrets Manager, Azure Key Vault), or hardcoded in the application code, sitting in a Git repository, waiting to be found by automated scanners?
+
+The cloud isn't a thing you opt out of. Every modern small business runs on it. The shared responsibility model means the operator, even a one-person operator, is responsible for getting the basics right.
+
+the lesson of cloud security is small and constant:
+
+Every cloud account needs strong, unique passwords plus MFA
+
+Every cloud account that supports it should have alerts on logins from new devices or new countries
+
+Every cloud service that holds anything important should have its activity log switched on, even if you're not reading it daily — you'll need it if something goes wrong
+
+Every shared cloud service (a team Google Drive, a shared Dropbox folder) is a multi-user attack surface — when a teammate's account is compromised, your shared data goes with it.
+
+AWS responded by releasing IMDSv2 (a hardened metadata service) but was not legally at fault.
+
+There is a search engine for the internet-connected world. Not Google. Shodan indexes every device that responds on the public internet: webcams, routers, industrial control systems, databases, smart fridges, traffic cameras, water-treatment plants, medical imaging machines. If it has an IP and a port open, Shodan probably found it.
+
+Shodan is the tool that makes cloud security real. Capital One was breached because a server was reachable. Shodan shows you, in five minutes, how many servers are reachable. Today you're going to use it.
+
+Go to `https://shodan.io` and create a free account (free tier is enough for this task — no credit card needed).
+
+Now run three searches. After each one, just look. The point is observation, not action.
+
+Search 1: a brand of router or device you actually own.
+
+Try `Mikrotik` or `Asus router` or `D-Link` or `Hikvision` (a common camera brand). Look at the count at the top — Shodan tells you how many devices of that type are publicly exposed worldwide. Pick a result and look at the panel on the right: location, ISP, open ports, banner text.
+
+Search 2: a country plus a service.
+
+Try `country:GB port:3306` (UK MySQL databases exposed to the internet) or `country:US port:23` (US devices with telnet open — telnet was deprecated 30 years ago). Look at the count. A database with port 3306 open to the world should not exist; you will find tens of thousands.
+
+Search 3: a phrase from a service you use.
+
+Try `Apache 2.4` or `nginx 1.18` (specific server software versions). Each result is a server still running that exact version. Most of them are out of date. Each old version has known vulnerabilities listed in public databases.
+
+Important note on ethics: Shodan only indexes publicly accessible devices — looking is not illegal. Probing, attempting to log in, or interacting with devices you do not own IS illegal in most jurisdictions and IS actively monitored. Shodan is a window. Do not climb through it. Looking is the entire task.
+
+4.....................
+
