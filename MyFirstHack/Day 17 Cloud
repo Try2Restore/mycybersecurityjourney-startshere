@@ -1,0 +1,11 @@
+Day 17 of 90 with @MyFirstHack.
+
+Today I mapped every cloud service my life actually runs on. The number was higher than I thought.
+
+The cloud is just someone else's computer in someone else's data centre. Once you stop thinking of it as magic, the security questions get sharper. Whose computer is it? What lives on it? Who is responsible if something goes wrong?
+
+The Capital One breach in 2019 leaked 106 million customer records. Not a single zero-day was used. Just a chain of small configuration mistakes the bank made on its AWS account. That is the dominant pattern in cloud breaches.
+
+73 days left.
+
+#myfirsthack
