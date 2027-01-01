@@ -502,3 +502,69 @@ Then, for each stage, write one defence. Examples: MFA, reviewing connected apps
 
 5.....................
 
+Social engineering is the single most common entry point for modern attacks. The 2024 Verizon Data Breach Investigations Report found the human element involved in 68% of all breaches. The technology can be perfect. The people are still human.
+
+Social engineering is not a single technique. It is a category that describes any attack on the human, rather than the system. Modern security succeeds technically and fails socially. The category is dominant for that reason.
+
+Six principles drive almost every social engineering attack: authority, urgency, scarcity, reciprocity, social proof, liking. Recognising the principles is the first defence. When two or three of them appear at once, slow down deliberately.
+
+The Scattered Spider group followed a clean playbook:
+
+Step 1, Reconnaissance on LinkedIn. The attackers identified an MGM employee with sufficient access to be useful. Probably an IT administrator or a finance team member. Public LinkedIn profile. Took minutes.
+
+Step 2, Profile-build. They learned the employee's name, job title, manager, possibly recent posts and connections. Enough detail to convincingly pretend to be that person on a phone call.
+
+Step 3, The phone call. They called MGM's IT help desk. They claimed to be the employee. They said they were locked out of their account. They asked for a password reset.
+
+Step 4, The verification failure. The help desk agent did some verification — but not enough. The information needed to verify was the same information the attacker had already gathered from LinkedIn and other public sources. Personal details that "only the employee would know" turned out to be details a stranger could find with a search engine.
+
+Step 5, Access granted. The agent reset the password. The attacker now had login credentials for an MGM account.
+
+Step 6, Lateral movement. From that initial account, the attackers moved through MGM's internal systems for several days. They harvested more credentials, mapped the network, and eventually deployed ransomware on more than 100 ESXi virtual machine hosts.
+
+Step 7, Impact. Slot machines went offline. Hotel room keys stopped working. The reservation system collapsed. MGM's losses crossed $100 million. The class-action settlement reached $45 million. Caesars Entertainment, hit by the same group with the same technique a few days earlier, paid a $15 million ransom to keep their operations running.
+
+The technical detail that made the attack possible is small and human. The help desk verification process trusted information that was, in 2023, already public. The fix is not new technology. The fix is verification that uses information genuinely controlled by the employee, not information harvestable from LinkedIn.
+
+The category has its own vocabulary. Each term names a different delivery channel for the same fundamental attack: manipulating a human.
+
+Phishing. Email-based social engineering. The most common form. Day 9 covered this. The attacker sends a message designed to manipulate the recipient into clicking, replying, or revealing.
+
+Spear phishing. Targeted phishing. Crafted for a specific person, using their name, role, and context. Far higher success rate than generic phishing.
+
+Whaling. Spear phishing aimed at executives. CFOs, CEOs, senior leaders. The reward of compromising a single executive justifies hours of preparation.
+
+Vishing. Voice phishing. Phone-based social engineering. The MGM attack was vishing. Live conversation amplifies authority and urgency in a way email cannot.
+
+Smishing. SMS phishing. Day 16 covered this. The phone screen leaves less room to inspect a URL, and the urgency of an SMS feels different from email.
+
+Baiting. Leaving a tempting object for a target to pick up. The classic example: USB sticks dropped in a company car park. Curious employees plug them in. Studies have repeatedly shown success rates over 50% for this technique.
+
+Pretexting. Building a false scenario to justify a request. The MGM attacker's pretext was "I am Employee X, locked out, needing a reset." Pretexting is the connective tissue of most social engineering — it's the story that makes the request feel legitimate.
+
+Tailgating. Physical social engineering. Following an authorised person into a secure building, often by carrying a heavy box and looking apologetic. Buildings stay opened more often than they should.
+
+Business Email Compromise (BEC). A specific high-value variant. The attacker compromises (or convincingly impersonates) a senior executive's email and emails finance to redirect a wire transfer. The FBI estimates BEC has cost businesses over $50 billion globally since 2013.
+
+The attacker's job is to find the moment when the target's attention is elsewhere. That moment exists for everyone, every day. The CFO who approves a wire transfer at 5pm on a Friday. The IT admin who handles a hundred password resets a day. The customer support agent who is measured on call-handle time. The new employee who hasn't learned what is normal yet. The senior executive who skim-reads emails between meetings.
+
+Social engineering also exploits training. People who have been trained to "be helpful" are easier marks than people who have not. IT support, HR, customer service, reception — these roles are professionally rewarded for solving problems quickly. The attacker uses that training against the organisation.
+
+The defence is not "be smarter." The defence is process. Verification protocols that don't depend on judgement in the moment. Out-of-band callbacks (you call them back on a known number, not the number they called from). Cooling-off periods for unusual requests. Standard scripts the help desk follows regardless of how convincing the caller sounds.
+
+An organisation defends against social engineering by accepting that humans will be tricked, and designing the process so a single trick is not enough.
+
+The defence is small and procedural:
+
+A verification rule: "I never act on urgent requests via WhatsApp without a callback to a known number."
+
+A cooling-off rule: "Unusual financial requests wait 60 minutes before action."
+
+Channel hygiene: important supplier comms happen on email, not WhatsApp. Anything that breaks that pattern is suspicious by default.
+
+Reduced public footprint: fewer tagged supplier names in public Instagram stories.
+None of these rules require advanced cybersecurity knowledge. They require the willingness to slow down when authority and urgency arrive at the same time.
+
+Defence is process, not vigilance. Build personal verification rules for high-stakes accounts and stick to them even when the request feels legitimate. The attacks succeed when you skip your own rules.
+
+6.....................
