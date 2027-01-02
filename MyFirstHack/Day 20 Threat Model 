@@ -1,0 +1,11 @@
+Day 20 of 90 with @MyFirstHack. Foundations: first stretch done.
+
+Today I built my own threat model. Five sections: assets I'm protecting, threat actors who target someone like me, three attack scenarios mapped to the cyber kill chain, defences I have versus gaps I don't, and a 90-day action plan.
+
+Most people never sit down and ask themselves the four questions a security professional asks every client. What am I protecting. Who would attack it. How would they actually do it. What am I going to do about it.
+
+Twenty days ago I couldn't define an IP address. Today I have a written threat model for myself, built using the methodology consultants charge for. Tomorrow the networks track starts — 25 days on how data actually moves between machines.
+
+70 days left.
+
+#myfirsthack
