@@ -568,3 +568,315 @@ None of these rules require advanced cybersecurity knowledge. They require the w
 Defence is process, not vigilance. Build personal verification rules for high-stakes accounts and stick to them even when the request feels legitimate. The attacks succeed when you skip your own rules.
 
 6.....................
+
+A threat model is the working document of every serious security professional. Today you build yours, the way a working analyst would build it for a small business or a high-risk individual. By the end of this lesson you will have a single artifact that summarises your entire security posture and your priority actions for the next 90 days.
+
+A threat model is a structured document that answers four questions about a specific person, system, or organisation:
+
+What am I trying to protect? (assets)
+
+Who would want to attack it, and why? (threat actors)
+
+How would they actually attack? (attack scenarios)
+
+What can I do about it? (defences and priorities)
+That's it. Four questions. Every formal threat modelling framework (STRIDE, PASTA, Attack Trees, LINDDUN) is just a structured way to answer those four questions for a specific scope.
+
+The reason threat models work is they force prioritisation. Without one, security advice is an infinite list of generic best practices: use MFA, use a password manager, encrypt your disk, segment your network, monitor your logs. With a threat model, you know which of those practices matter most for you specifically, given your assets, your likely attackers, and your realistic attack scenarios. A threat model converts generic advice into a personal priority list.
+
+Single document with five sections:
+
+1. Asset inventory — what you're protecting, ranked by importance
+
+2. Threat actor profile — who realistically targets people like you, and why
+
+3. Attack scenarios — three concrete scenarios for your top three assets, mapped to the kill chain
+
+4. Defence map — for each scenario, what currently protects you and what doesn't
+
+5. Priority matrix and 90-day plan — likelihood-vs-impact grid, with the three actions you'll take in the next 90 days.
+
+Here is an example:
+
+Open a fresh document. Title it "Personal Threat Model" with today's date. The first section is Asset Inventory.
+
+An asset is anything that would genuinely hurt to lose, leak, or have stolen. Brainstorm broadly first, then rank.
+
+Brainstorm in five categories:
+
+Account access: primary email, banking, work systems, cloud storage, social media tied to your livelihood, any account you use to log into other accounts
+Money: bank accounts, investment platforms, crypto wallets, payment services (PayPal, Stripe, Wise), business revenue
+Data: personal photos, work files, business records, tax documents, ID documents (passport scans, driving licence), medical records, journals
+Reputation: social media presence, professional reputation on LinkedIn, public-facing brand or business name
+Physical access: your phone, your laptop, your home, your office
+For each category, list 3-5 specific items relevant to you. Be concrete. Not "email" but "name@domain.com (primary email, used for banking recovery)." Not "money" but "Monzo personal account (~£X balance)" or "business Stripe account."
+
+Now rank them.
+
+Use a simple three-tier system:
+
+Tier 1, Critical: losing this would cause severe, lasting damage. Probably 3-5 items.
+Tier 2, Important: losing this would cause real disruption but you could recover. Probably 5-10 items.
+Tier 3, Minor: annoying to lose but recoverable in days. Everything else.
+The Tier 1 list is what the rest of today's document focuses on. If you have 8 items in Tier 1, you're ranking too generously. Be honest. Most people genuinely have 3-5 things that matter most.
+
+The next section is Threat Actor Profile.
+
+Most users imagine "hackers" as a single category. Real security professionals think in tiers, because the defences against each tier are different. Here are the five tiers, ordered by capability and motivation:
+
+Tier A, Opportunistic mass attackers. Automated phishing campaigns, credential stuffing using leaked passwords, generic malware. They don't know you exist. They cast wide nets and catch whoever falls in. Almost everyone faces these constantly.
+
+Tier B, Opportunistic targeted criminals. Once you're in their net, they look at you specifically and decide if you're worth pursuing. Account takeovers that get escalated when the attacker realises you have value. Most BEC attacks. Most ransomware against small businesses. Anyone with money or business value is at risk here.
+
+Tier C, Targeted criminals. Pre-planned attacks on you specifically. Stalker-ware, business sabotage, ex-partner harassment, targeted financial fraud. You qualify if you have a known enemy, are in a contested divorce, run a public business, or have visible wealth.
+
+Tier D, Investigative or activist actors. Journalists, private investigators, activists, hostile fellow professionals doing OSINT on you. You qualify if you're a public figure, run a controversial business, or have made enemies in your field.
+
+Tier E, State actors. Nation-state intelligence services. Capable of zero-day exploits, supply chain attacks, and physical surveillance. Most people are not Tier E targets. You qualify only if you are a journalist covering authoritarian regimes, a senior official, a defence contractor, a dissident, or someone with access to classified information.
+
+Now write your profile.
+
+For each tier, write one or two honest sentences:
+
+Tier A: "I face this constantly, like everyone with an inbox and a phone."
+Tier B: "I qualify because [specific reason: I run a small business with visible revenue / I have a public LinkedIn with my employer / I have visible crypto holdings / etc.]"
+Tier C: "I qualify because [or "I do not qualify because no one specifically targets me at this time, but this could change if my visibility changes"]
+Tier D: ["I qualify because..." or "I do not qualify"]
+Tier E: [almost certainly "I do not qualify"]
+Be honest. Most people are Tier A and B. Some legitimately are Tier C or D. Almost no one is Tier E. Overstating your tier wastes your defensive effort. Understating it leaves you exposed.
+
+This section is Attack Scenarios. It is the analytical heart of the document.
+
+For each of your Top 3 Assets from STEP 1, you're going to write one realistic attack scenario, mapped to the seven stages of the kill chain. You learned the kill chain on Day 18. You ran it against yourself on Day 18 Task 2. Now you formalise three scenarios.
+
+For each of your three assets, write:
+
+Asset: [name the specific account or asset]
+
+Attacker tier: [from STEP 2: who realistically attacks this asset?]
+
+Stage 1, Reconnaissance: What public information would they gather? Where from?
+
+Stage 2, Weaponisation: What attack would they craft using that information?
+
+Stage 3, Delivery: How would the attack reach you? Email, SMS, phone, social DM, physical, supply chain?
+
+Stage 4, Exploitation: What's the action you'd take that gives them initial access?
+
+Stage 5, Installation: How would they establish ongoing access? (auth tokens, recovery emails, app passwords, forwarding rules)
+
+Stage 6, Command and Control: What signals would they send to maintain control without triggering alerts?
+
+Stage 7, Actions on Objectives: What's the actual damage? Money stolen? Data exfiltrated? Account used to attack others? Reputation damaged?
+
+Each scenario should be 6-10 lines total. Be specific. "An attacker would phish me" is not specific enough. "An attacker scrapes my LinkedIn (where my employer and role are visible), crafts a fake Microsoft 365 password expiry email matching my employer's tenant branding, sends it from a typosquat domain, and captures my credentials on a fake login page" is specific enough.
+
+Pick scenarios that vary.
+
+Don't write three phishing scenarios. Mix the techniques. Examples that distribute well:
+
+Scenario 1: spear-phishing your primary email
+Scenario 2: SIM swap to take over SMS-based recovery for your bank
+Scenario 3: social engineering your business via WhatsApp impersonation, or session hijacking via a malicious browser extension, or supply chain compromise via a third party that holds your data
+The variety reveals different defensive gaps. Three identical scenarios reveal one gap. Three different scenarios reveal three.
+
+The next section is Defence Map. For each of the three scenarios you wrote in STEP 3, you'll list:
+
+What currently protects you at each kill chain stage
+What's missing
+This is the gap analysis. It's honest, slightly uncomfortable, and the most actionable part of the entire document.
+
+For each scenario, write a small two-column table or list:
+
+For each kill chain stage, list "Defence:" and "Gap:" together. Example structure for one stage:
+
+Stage 1, Reconnaissance. Defence: LinkedIn set to limited visibility. Gap: Twitter still shows my employer and city.
+Stage 2, Weaponisation. Defence: None I control directly. Gap: Spam filtering depends entirely on email provider quality.
+Stage 3, Delivery. Defence: Gmail spam filter, ProtonMail filtering. Gap: WhatsApp has no filtering at all.
+Stage 4, Exploitation. Defence: Password manager prevents credential reuse. Gap: I sometimes click links in DMs without thinking.
+Stage 5, Installation. Defence: MFA on critical accounts. Gap: Recovery email is on the same provider as primary email.
+Stage 6, Command and Control. Defence: Login alerts on email. Gap: No alerts on social media account access.
+Stage 7, Actions on Objectives. Defence: Bank fraud monitoring. Gap: No alerts on outbound emails sent from my account.
+The format above is illustrative. Your real defences and gaps will be specific to your situation.
+
+Be honest about gaps.
+
+Most people have several real gaps in their personal defence. The point is not to be perfect. The point is to know what your gaps actually are. You can't fix what you don't see.
+
+Common patterns to watch for:
+
+Recovery email is on the same provider as primary. If one is compromised, the other often falls.
+MFA is on banking but not on the email used to recover banking. The email is a single point of failure.
+Strong defences on the obvious account, weaker on accounts that can reset the obvious account. (e.g. fortified primary email, but a weak password on the cloud storage that holds the password manager backup)
+No login alerts on accounts that hold high-value data. Compromise is silent.
+No habit of reviewing connected apps and OAuth tokens periodically. Old approvals accumulate.
+
+The final section is Priority Matrix and 90-Day Plan. This converts your gap analysis into action.
+
+Build a simple 2x2 likelihood-impact matrix.
+
+In your document, write out the four quadrants as a list:
+
+High likelihood + High impact: DO THESE FIRST. This is the priority quadrant.
+High likelihood + Low impact: Quick fixes. Worth handling because they keep happening.
+Low likelihood + High impact: Plan for later. Worth a defence eventually but not urgent.
+Low likelihood + Low impact: Defer. Don't spend effort here.
+Now place each of your Top 5 Gaps from STEP 4 into one of the four quadrants. Be honest about both axes:
+
+Likelihood: given my actual threat tier (from STEP 2), how likely is it that an attacker would actually exploit this gap in the next 12 months?
+Impact: if they did exploit it, how bad would it be? (Tier 1 asset compromised? Tier 2? Annoyance?)
+The "DO THESE FIRST" quadrant is your starting point. Most people end up with 1-3 gaps there. Those are the actions for your 90-day plan.
+
+Write your 90-day plan.
+
+Pick exactly three actions to commit to in the next 90 days. Three is the number, not five and not ten. More than three is a wishlist. Three is a plan.
+
+For each action, write:
+
+Action: the specific thing you'll do
+By: a specific date within the next 90 days
+Verifies success: how you'll know it's done (a screenshot, a log entry, a test)
+Examples of well-formed actions:
+
+Action: Move primary email recovery off Gmail to a dedicated ProtonMail account. By: 30 days from today. Verifies: I can log in to ProtonMail and see Gmail recovery codes routed there.
+Action: Enable hardware key MFA (YubiKey or similar) on my primary email and bank. By: 60 days from today. Verifies: I successfully log in using only the hardware key.
+Action: Audit and remove old OAuth grants on Google, Microsoft, and GitHub accounts. By: 14 days from today. Verifies: I have a written list of every connected app and have revoked the unused ones.
+Now write the one-page summary.
+
+The final piece of the document is a one-page summary at the top. Re-read everything below and write, in 5-8 lines:
+
+The single most important asset you're protecting
+Your honest threat tier
+The single most likely attack scenario
+Your three priority actions for the next 90 days
+That summary is what you'd hand to a security consultant to brief them on your situation. It's also what you'll re-read in 90 days to check progress. Save the document. Diary the date 90 days from today and review it then.
+
+============================================================
+ PERSONAL THREAT MODEL
+============================================================
+
+Subject:         [Your Name]
+Model Date:      [Today's Date]
+Engagement:      Personal Threat Modelling Exercise
+Methodology:     Assets > Adversaries > Capabilities > Mitigations
+
+
+------------------------------------------------------------
+ 1. WHO ARE YOU?
+------------------------------------------------------------
+
+Role/Occupation: [e.g. Marketing manager at mid-size retailer]
+Public profile:  [e.g. Active LinkedIn, occasional Twitter,
+                  personal Instagram (private)]
+Location:        [e.g. Country only — not city]
+Notable factors: [e.g. Handle company social accounts, manage
+                  budget approvals, occasional press quotes]
+
+
+------------------------------------------------------------
+ 2. WHAT ARE YOU PROTECTING?
+------------------------------------------------------------
+
+CROWN JEWELS (irreplaceable or maximum-damage if lost)
+  - [e.g. Primary email account — keys to most other accounts]
+  - [e.g. Banking access]
+  - [e.g. Photos of family from 2010-present]
+  - [e.g. Work credentials for company finance systems]
+
+HIGH-VALUE (significant inconvenience or reputational damage)
+  - [e.g. Social media accounts]
+  - [e.g. Work laptop with cached credentials]
+  - [e.g. Cloud storage with personal documents]
+
+LOWER-VALUE (annoying to lose, replaceable)
+  - [e.g. Streaming service accounts]
+  - [e.g. Online shopping accounts]
+
+
+------------------------------------------------------------
+ 3. WHO MIGHT WANT TO HARM YOU?
+------------------------------------------------------------
+
+OPPORTUNISTIC ATTACKERS (cast wide nets, take what's easy)
+  [x] [e.g. Phishing campaigns targeting your email provider]
+  [x] [e.g. Credential stuffing against reused passwords]
+  [x] [e.g. Malicious browser extensions or apps]
+
+TARGETED CRIMINAL (specifically picked you for financial gain)
+  [ ] [e.g. Business email compromise via your work role]
+  [ ] [e.g. Identity theft using your public information]
+  [ ] [e.g. Ransomware via spear-phishing]
+
+PERSONAL ADVERSARY (someone with personal motivation)
+  [ ] [e.g. Ex-partner with shared account history]
+  [ ] [e.g. Disgruntled former colleague]
+  [ ] [e.g. Stalker or harasser]
+
+LARGER ACTORS (rare for most people; relevant if applicable)
+  [ ] [e.g. Corporate espionage if you handle sensitive IP]
+  [ ] [e.g. State surveillance if you're a journalist/activist]
+
+
+------------------------------------------------------------
+ 4. WHAT CAN THEY DO?
+------------------------------------------------------------
+
+Top realistic threats for your profile:
+
+THREAT 1: [e.g. Phishing of primary email account]
+  Likelihood:  [HIGH / MEDIUM / LOW]
+  Impact:      [HIGH / MEDIUM / LOW]
+  Vector:      [e.g. Convincing email from "your bank"]
+
+THREAT 2: [e.g. Credential stuffing on reused passwords]
+  Likelihood:  [HIGH / MEDIUM / LOW]
+  Impact:      [HIGH / MEDIUM / LOW]
+  Vector:      [e.g. Breached password from old service]
+
+THREAT 3: [e.g. Loss/theft of unlocked phone]
+  Likelihood:  [HIGH / MEDIUM / LOW]
+  Impact:      [HIGH / MEDIUM / LOW]
+  Vector:      [e.g. Public space carelessness]
+
+
+------------------------------------------------------------
+ 5. WHAT WILL YOU DO ABOUT IT?
+------------------------------------------------------------
+
+ALREADY IN PLACE
+  [x] [e.g. 2FA on primary email]
+  [x] [e.g. Password manager (Bitwarden)]
+  [x] [e.g. Phone PIN + biometric]
+
+TO DO THIS WEEK
+  [ ] [e.g. Enable 2FA on banking]
+  [ ] [e.g. Audit password reuse across saved passwords]
+  [ ] [e.g. Review who has access to work email forwarding]
+
+TO DO THIS MONTH
+  [ ] [e.g. Replace 5 reused passwords with unique ones]
+  [ ] [e.g. Enable login alerts on all financial accounts]
+  [ ] [e.g. Consolidate cloud storage to one provider]
+
+ACCEPTING THE RISK ON
+  [ ] [e.g. Old MySpace account — too old to recover, low value]
+  [ ] [e.g. Public LinkedIn — necessary for career visibility]
+
+
+------------------------------------------------------------
+ 6. WHAT YOU ARE NOT TRYING TO DEFEND AGAINST
+------------------------------------------------------------
+
+[Important: name what's OUT of scope. A realistic threat
+ model defines what you're NOT defending against, so you
+ don't waste effort. Example: "Not defending against
+ nation-state surveillance, sustained physical surveillance,
+ or insider threats from current employer's IT team."]
+
+
+============================================================
+ END OF MODEL
+============================================================
+
+7.....................
+
